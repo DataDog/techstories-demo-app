@@ -23,22 +23,41 @@ fi
 
 export DYLD_LIBRARY_PATH="/opt/homebrew/lib:${DYLD_LIBRARY_PATH:-}"
 
-tmpdir="$(mktemp -d)"
-trap 'rm -rf "$tmpdir"' EXIT
+workdir="$(mktemp -d)"
+output_dir="$(mktemp -d)"
+trap 'rm -rf "$workdir" "$output_dir"' EXIT
 
+repo_url="https://github.com/DataDog/techstories-demo-app"
+mirror_file="${workdir}/ddla-mirrors.json"
 mirror_args=()
-if [[ -f "${ROOT}/.github/ddla-mirrors.json" ]] && [[ "${USE_DDLA_MIRRORS:-}" == "1" ]]; then
+
+if [[ "${USE_WORKSPACE_MIRROR:-}" == "1" ]]; then
+  if [[ ! -d "${ROOT}/node_modules" ]]; then
+    echo "Run npm ci in the repository root before USE_WORKSPACE_MIRROR=1." >&2
+    exit 1
+  fi
+  python3 - "${mirror_file}" "${repo_url}" "${ROOT}" <<'PY'
+import json
+import sys
+
+mirror_file, repo_url, root = sys.argv[1:4]
+payload = [{"original_url": repo_url, "mirror_url": f"file://{root}"}]
+with open(mirror_file, "w", encoding="utf-8") as handle:
+    json.dump(payload, handle)
+PY
+  mirror_args=(--use-mirrors "${mirror_file}")
+elif [[ -f "${ROOT}/.github/ddla-mirrors.json" ]] && [[ "${USE_DDLA_MIRRORS:-}" == "1" ]]; then
   mirror_args=(--use-mirrors "${ROOT}/.github/ddla-mirrors.json")
 fi
 
 "${VENV}/bin/dd-license-attribution" generate-sbom \
   --format csv \
-  --output-dir "$tmpdir" \
+  --output-dir "$output_dir" \
   "${mirror_args[@]}" \
   --no-gopkg-strategy \
-  "https://github.com/DataDog/techstories-demo-app"
+  "${repo_url}"
 
-raw="$(find "$tmpdir" -name '*.csv' | head -1)"
+raw="$(find "$output_dir" -name '*.csv' | head -1)"
 if [[ -z "$raw" ]]; then
   echo "No CSV produced by dd-license-attribution" >&2
   exit 1
