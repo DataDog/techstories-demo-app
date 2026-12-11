@@ -104,6 +104,22 @@ Use the following steps to run TechStories:
 
 1. Navigate to http://localhost:3000 to view the application.
 
+### PostgreSQL access and users
+
+Compose follows [Learning Center lab security](https://github.com/ddoghq/learning-center/blob/main/docs/lab-development/lab-security.md) for database exposure:
+
+- **Hybrid** (`docker-compose.yml`): Postgres listens on **`127.0.0.1:5432`** only so the host app and CI can use `localhost`, without binding the port on the VM’s public interface.
+- **All-in-compose** (`docker-compose.dev.yml`): Postgres has **no published port**; the app container reaches it at `db:5432`.
+
+Database roles:
+
+| Role | Purpose |
+|------|---------|
+| **`user`** (from `POSTGRES_USER`) | Cluster superuser created by the official Postgres image. The app and `npm run db-prep` connect as this user (`DATABASE_URL`). There is no separate default `postgres` superuser when `POSTGRES_USER` is `user`. |
+| **`datadog`** | Read-only monitoring user for the Datadog Agent (`services/postgres/dd_agent.sql`). |
+
+Demo credentials (`user` / `password`) are intentional for local and workshop use. Instruqt tracks that need stronger isolation should generate secrets in provision scripts and pass them through compose environment variables (no embedded fallbacks).
+
 If you want to build the application for production, use the following command:
 
 ```bash

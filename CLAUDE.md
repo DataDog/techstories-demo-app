@@ -125,7 +125,7 @@ The `broken-tests/` directory contains intentionally flaky tests for Datadog CI 
 ## Docker Services
 
 The application uses Docker Compose for supporting services:
-- **PostgreSQL**: Main database on port 5432
+- **PostgreSQL**: `db` service; hybrid compose publishes `127.0.0.1:5432` for host access; dev compose uses internal `db:5432` only. Superuser role is `POSTGRES_USER` (default `user`); `datadog` is for Agent checks only.
 - **Datadog Agent**: Monitoring and APM collection
 - **Quote Service**: Microservice for inspirational quotes
 - **Service Proxy** (optional): nginx reverse proxy with `ENABLE_SSL` for Instruqt external ingress
