@@ -95,6 +95,6 @@ jobs:
           if ! python3 scripts/compare-license-3rdparty-csv.py \
             LICENSE-3rdparty.csv \
             /tmp/LICENSE-3rdparty.generated.csv; then
-            echo "::error::LICENSE-3rdparty.csv is out of date (Component, Origin, or License drift). Run USE_WORKSPACE_MIRROR=1 ./scripts/regenerate-license-3rdparty.sh and commit the result."
+            echo "::error::LICENSE-3rdparty.csv is out of date (dependency component set drift). Run USE_WORKSPACE_MIRROR=1 ./scripts/regenerate-license-3rdparty.sh and commit the result."
             exit 1
           fi
