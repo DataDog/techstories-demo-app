@@ -12,9 +12,17 @@ from pathlib import Path
 def canonical_origin(component: str, origin: str) -> str:
     component = component.strip()
     origin = origin.strip()
-    if origin.startswith("https://github.com/") and component:
+    if not origin:
         return component
-    return origin or component
+    if origin.startswith("npm:"):
+        return component
+    if origin.startswith("git+") or origin.startswith("git://"):
+        return component
+    if "github.com" in origin:
+        return component
+    if origin.startswith("https://reactjs.org"):
+        return component
+    return origin
 
 
 def flatten_field(value: str) -> str:
