@@ -55,6 +55,7 @@ fi
   --output-dir "$output_dir" \
   "${mirror_args[@]}" \
   --no-gopkg-strategy \
+  --no-scancode-strategy \
   "${repo_url}"
 
 raw="$(find "$output_dir" -name '*.csv' | head -1)"

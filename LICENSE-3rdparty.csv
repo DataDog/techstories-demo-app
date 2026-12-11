@@ -143,10 +143,10 @@ Component,Origin,License,Copyright
 @colors/colors,@colors/colors,MIT,DABH (https://github.com/DABH); Marak Squires; Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 @cypress/request,@cypress/request,Apache-2.0,Mikeal Rogers
 @cypress/xvfb,@cypress/xvfb,MIT,"Cypress.io, LLC; ProxV, Inc.; Work Cypress.io, LLC"
-@datadog/browser-core,@datadog/browser-core,Apache-2.0,"Datadog, Inc."
-@datadog/browser-logs,@datadog/browser-logs,Apache-2.0,"Datadog, Inc."
-@datadog/browser-rum,@datadog/browser-rum,Apache-2.0,"Datadog, Inc."
-@datadog/browser-rum-core,@datadog/browser-rum-core,Apache-2.0,"Datadog, Inc."
+@datadog/browser-core,@datadog/browser-core,Apache-2.0,DataDog
+@datadog/browser-logs,@datadog/browser-logs,Apache-2.0,DataDog
+@datadog/browser-rum,@datadog/browser-rum,Apache-2.0,DataDog
+@datadog/browser-rum-core,@datadog/browser-rum-core,Apache-2.0,DataDog
 @datadog/datadog-ci,@datadog/datadog-ci,Apache-2.0,
 @datadog/libdatadog,@datadog/libdatadog,Apache-2.0,Datadog Inc.
 @datadog/native-appsec,@datadog/native-appsec,Apache-2.0,Datadog Inc.
@@ -442,14 +442,17 @@ acorn-globals,acorn-globals,MIT,Forbes Lindesay
 acorn-import-attributes,acorn-import-attributes,MIT,Sven Sauleau
 acorn-jsx,acorn-jsx,MIT,by Ingvar Stepanyan
 acorn-walk,acorn-walk,MIT,by various contributors
+agent-base,agent-base,MIT,Nathan Rajlich
 agent-base,agent-base,MIT,Nathan Rajlich <nathan@tootallnate.net>
 aggregate-error,aggregate-error,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 ajv,ajv,MIT,Evgeny Poberezkin
+ajv,ajv,MIT,Evgeny Poberezkin; Gary Court
 ajv-formats,ajv-formats,MIT,Evgeny Poberezkin
 ajv-keywords,ajv-keywords,MIT,Evgeny Poberezkin
 ansi-colors,ansi-colors,MIT,Brian Woodward; Brian Woodward (https://github.com/doowb)
 ansi-escapes,ansi-escapes,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-ansi-regex,ansi-regex,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+ansi-regex,ansi-regex,MIT,Sindre Sorhus
+ansi-regex,ansi-regex,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 ansi-styles,ansi-styles,MIT,Sindre Sorhus
 ansi-styles,ansi-styles,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 any-promise,any-promise,MIT,Kevin Beaty
@@ -459,7 +462,7 @@ arch,arch,MIT,Feross Aboukhadijeh; Feross Aboukhadijeh (http://feross.org); Fero
 are-we-there-yet,are-we-there-yet,ISC,"npm, Inc."
 arg,arg,MIT,"Vercel, Inc."
 argparse,argparse,MIT,Vitaly Puzrin (https://github.com/puzrin); by Vitaly Puzrin
-argparse,argparse,Python-2.0,Python Software Foundation
+argparse,argparse,Python-2.0,nodeca
 aria-query,aria-query,Apache-2.0,A11yance
 array-buffer-byte-length,array-buffer-byte-length,MIT,Inspect JS
 array-includes,array-includes,MIT,Jordan Harband
@@ -486,7 +489,7 @@ available-typed-arrays,available-typed-arrays,MIT,Inspect JS
 aws-sign2,aws-sign2,Apache-2.0,LearnBoost <dev@learnboost.com>
 aws4,aws4,MIT,Michael Hart (michael.hart.au@gmail.com)
 axe-core,axe-core,MPL-2.0,"@medikoo; Chris Lilley; Denis Pushkarev; Denis Pushkarev (zloirock.ru); Deque Systems, Inc.; Dulin Marat; Forbes Lindesay; Joshua Bell; Laura Doktorova Software; Lea Verou; Linden Research, Inc.; Mariusz Nowak; Mariusz Nowak (www.medikoo.com); Mathias Bynens <https://mathiasbynens.be/>; Mathias Bynens https://mathiasbynens.be; Stefan Penner and contributors; Tom Dale; Yehuda Katz; aefxx; http://aefxx.com; license:https://github.com/zloirock/core-js/blob/v3.33.0/LICENSE; medikoo.com; polygonplanet; source https://github.com/zloirock/core-js; xa9 Denis Pushkarev"
-axios,axios,MIT,"Facebook, Inc.; Matt Zabriskie & Collaborators; Matt Zabriskie and contributors"
+axios,axios,MIT,Matt Zabriskie; by Matt Zabriskie
 axobject-query,axobject-query,Apache-2.0,A11yance
 babel-jest,babel-jest,MIT,"Meta Platforms, Inc. and affiliates"
 babel-loader,babel-loader,MIT,Luis Couto <hello@luiscouto.pt>
@@ -579,13 +582,13 @@ console-control-strings,console-control-strings,ISC,Rebecca Turner <me@re-becca.
 content-disposition,content-disposition,MIT,Douglas Christopher Wilson
 convert-source-map,convert-source-map,MIT,Thorsten Lorenz
 cookie,cookie,MIT,Douglas Christopher Wilson; Douglas Christopher Wilson <doug@somethingdoug.com>; Roman Shtylman; Roman Shtylman <shtylman@gmail.com>
+cookie,cookie,MIT,Roman Shtylman
 copy-anything,copy-anything,MIT,Luca Ban
 core-js-compat,core-js-compat,MIT,Denis Pushkarev
 core-util-is,core-util-is,MIT,"Joyent, Inc. and other Node contributors; Node.js contributors"
 cors,cors,MIT,
 cpu-features,cpu-features,MIT,Brian White; Google LLC; IBM.; Intel Corporation; The Android Open Source Project; The FreeBSD Project. FreeBSD
 create-jest,create-jest,MIT,"Meta Platforms, Inc. and affiliates"
-cross-fetch,cross-fetch,MIT,Leonardo Quixada
 cross-fetch,cross-fetch,MIT,Leonardo Quixada; Leonardo Quixada (https://twitter.com/lquixada/); Thomas Fuchs (http://script.aculo.us/thomas)
 cross-spawn,cross-spawn,MIT,Made With MOXY Lda
 crypto-randomuuid,npm:crypto-randomuuid,MIT,Stephen Belanger
@@ -606,7 +609,8 @@ data-view-byte-offset,data-view-byte-offset,MIT,Jordan Harband
 datadog-metrics,datadog-metrics,MIT,
 dayjs,dayjs,MIT,iamkun
 dc-polyfill,dc-polyfill,Apache-2.0 AND MIT,"Datadog, Inc.; James Halliday"
-dd-trace,dd-trace,Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT AND WTFPL,"- Isaac Z. Schlueter and Contributors; Amazon.com Inc. or its affiliates; Amazon.com, Inc. or its affiliates; Apache 2.0; Brett Zamir; Datadog Inc.; Datadog Inc. <info@datadoghq.com>; Datadog, Inc.; Eemeli Aro <eemeli@gmail.com> file; ISC; Isaac Z. Schlueter and Contributors; James Halliday; Jon Schlinkert; Mathias Buus; Mike Brevoort; Mozilla Foundation and contributors; OpenAI; Richard Schneider; Robert Krahn; Sebastian McKenzie and other contributors; Shantanu Jain dev; Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com); Stefan Goessner; Subbu Allamaraju; Thomas Watson; aws-lambda-nodejs-runtime-interface-client; yaml"
+dd-trace,dd-trace,(Apache-2.0 OR BSD-3-Clause),"- Isaac Z. Schlueter and Contributors; Amazon.com Inc. or its affiliates; Amazon.com, Inc. or its affiliates; Apache 2.0; Brett Zamir; Datadog Inc.; Datadog Inc. <info@datadoghq.com>; Datadog, Inc.; Eemeli Aro <eemeli@gmail.com> file; ISC; Isaac Z. Schlueter and Contributors; James Halliday; Jon Schlinkert; Mathias Buus; Mike Brevoort; Mozilla Foundation and contributors; OpenAI; Richard Schneider; Robert Krahn; Sebastian McKenzie and other contributors; Shantanu Jain dev; Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com); Stefan Goessner; Subbu Allamaraju; Thomas Watson; aws-lambda-nodejs-runtime-interface-client; yaml"
+dd-trace,dd-trace,(Apache-2.0 OR BSD-3-Clause),Datadog Inc.
 debug,debug,MIT,Josh Junon
 debug,debug,MIT,Josh Junon; TJ Holowaychuk <tj@vision-media.ca>
 decimal.js,decimal.js,MIT,Michael Mclaughlin; Michael Mclaughlin <M8ch88l@gmail.com>
@@ -637,7 +641,7 @@ diff-sequences,diff-sequences,MIT,"Meta Platforms, Inc. and affiliates"
 dir-glob,dir-glob,MIT,Kevin Martensson <kevinmartensson@gmail.com>
 direction,direction,MIT,Titus Wormer; Titus Wormer <tituswormer@gmail.com>
 dlv,dlv,MIT,Jason Miller
-doctrine,doctrine,Apache-2.0 AND BSD-2-Clause,(Nicholas C. Zakas); Ariya Hidayat (http://ariya.ofilabs.com/about) (twitter @ariyahidayat (http://twitter.com/ariyahidayat)) and other contributors; Ariya Hidayat (http://ariya.ofilabs.com/about) (twitter ariyahidayat (http://twitter.com/ariyahidayat)) and other contributors; Ariya Hidayat (http://ariya.ofilabs.com/about) (twitter ariyahidayat (http://twitter.com/ariyahidayat)) and other contributors.; JS Foundation and other contributors; https://js.foundation
+doctrine,doctrine,Apache-2.0 AND BSD-2-Clause,(Nicholas C. Zakas); Ariya Hidayat (http://ariya.ofilabs.com/about) (twitter @ariyahidayat (http://twitter.com/ariyahidayat)) and other contributors; Ariya Hidayat (http://ariya.ofilabs.com/about) (twitter ariyahidayat (http://twitter.com/ariyahidayat)) and other contributors; JS Foundation and other contributors; https://js.foundation
 dogapi,dogapi,MIT,Brett Langdon <me@brett.is>
 dom-accessibility-api,dom-accessibility-api,MIT,Sebastian Silbermann
 domexception,domexception,MIT,Domenic Denicola
@@ -728,7 +732,7 @@ filelist,filelist,Apache-2.0,
 fill-range,fill-range,MIT,Jon Schlinkert; Jon Schlinkert (https://github.com/jonschlinkert)
 find-cache-dir,find-cache-dir,MIT,James Talmage <james@talmage.io> (https://github.com/jamestalmage); Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 find-up,find-up,MIT,Sindre Sorhus
-find-up,find-up,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+find-up,find-up,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 flat-cache,flat-cache,MIT,Roy Riojas and Jared Wray
 flatted,flatted,ISC,Andrea Giammarchi
 follow-redirects,follow-redirects,MIT,James Talmage <james@talmage.io>; Olivier Lalonde <olalonde@gmail.com>; Ruben Verborgh
@@ -763,13 +767,13 @@ getos,getos,MIT,William Blankenship
 getpass,getpass,MIT,"Joyent, Inc."
 giget,giget,BlueOak-1.0.0 AND ISC AND MIT,"Isaac Z. Schlueter; Isaac Z. Schlueter and Contributors; James Halliday (mail@substack.net) and Isaac Z. Schlueter (i@izs.me); Joyent, Inc. and other Node contributors; Node.js contributors; Pooya Parsa <pooya@pi0.io>; and Contributors; npm, Inc."
 github-slugger,github-slugger,ISC,Dan Flettre <fletd01@yahoo.com>
-glob,glob,ISC,Isaac Z. Schlueter
 glob,glob,ISC,Isaac Z. Schlueter and Contributors
 glob-parent,glob-parent,ISC,Blaine Bublitz <blaine.bublitz@gmail.com>; Elan Shanker; Eric Schoffstall <yo@contra.io> and other contributors
 glob-parent,glob-parent,ISC,Gulp Team
 glob-to-regexp,glob-to-regexp,BSD-2-Clause,Nick Fitzgerald
 global-dirs,global-dirs,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-globals,globals,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+globals,globals,MIT,Sindre Sorhus
+globals,globals,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 globalthis,globalthis,MIT,Jordan Harband
 globby,globby,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 google-auth-library,google-auth-library,Apache-2.0,Google LLC
@@ -807,7 +811,6 @@ html-escaper,html-escaper,MIT,by Andrea Giammarchi
 html-void-elements,html-void-elements,MIT,Titus Wormer; Titus Wormer <tituswormer@gmail.com>
 http-proxy-agent,http-proxy-agent,MIT,Nathan Rajlich <nathan@tootallnate.net>
 http-signature,http-signature,MIT,"Joyent, Inc."
-https-proxy-agent,https-proxy-agent,MIT,Nathan Rajlich
 https-proxy-agent,https-proxy-agent,MIT,Nathan Rajlich <nathan@tootallnate.net>
 human-signals,human-signals,Apache-2.0,ehmicky <ehmicky@gmail.com>
 iconv-lite,iconv-lite,MIT,Alexander Shtuchkin; Microsoft Corporation
@@ -822,7 +825,7 @@ indent-string,indent-string,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre
 inflight,inflight,ISC,Isaac Z. Schlueter
 inherits,inherits,ISC,Isaac Z. Schlueter
 ini,ini,ISC,Isaac Z. Schlueter and Contributors
-inline-style-parser,inline-style-parser,MIT,TJ Holowaychuk
+inline-style-parser,inline-style-parser,MIT,remarkablemark
 inquirer,inquirer,MIT,Simon Boudrias; Simon Boudrias (twitter vaxilart (https://twitter.com/Vaxilart))
 inquirer-checkbox-plus-prompt,inquirer-checkbox-plus-prompt,MIT,Mohammad Anas Fares
 internal-slot,internal-slot,MIT,Jordan Harband
@@ -929,9 +932,11 @@ json-buffer,json-buffer,MIT,Dominic Tarr
 json-parse-even-better-errors,json-parse-even-better-errors,MIT,"Kat Marchan; npm, Inc."
 json-schema,json-schema,AFL-2.1 AND AFL-3.0 AND BSD-3-Clause,Lawrence E. Rosen; The Dojo Foundation
 json-schema-traverse,json-schema-traverse,MIT,Evgeny Poberezkin
+json-schema-traverse,json-schema-traverse,MIT,Evgeny Poberezkin
 json-stable-stringify-without-jsonify,json-stable-stringify-without-jsonify,MIT,
 json-stringify-safe,json-stringify-safe,ISC,Isaac Z. Schlueter and Contributors
-json5,json5,MIT,Aseem Kishore; Denis Pushkarev; and others
+json5,json5,MIT,Aseem Kishore
+json5,json5,MIT,Aseem Kishore; and others
 jsonfile,jsonfile,MIT,JP Richardson <jprichardson@gmail.com>
 jsprim,jsprim,MIT,"Joyent, Inc."
 jsx-ast-utils,jsx-ast-utils,MIT,Ethan Cohen
@@ -952,8 +957,7 @@ limiter,limiter,MIT,John Hurliman. <jhurliman@jhurliman.org>; by John Hurliman
 lines-and-columns,lines-and-columns,MIT,Brian Donovan
 listr2,listr2,MIT,Cenk Kilic <cenk@kilic.dev> (https://srcs.kilic.dev); Sam Verschueren <sam.verschueren@gmail.com>
 loader-runner,loader-runner,MIT,Tobias Koppers
-locate-path,locate-path,MIT,Sindre Sorhus
-locate-path,locate-path,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+locate-path,locate-path,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 lodash,lodash,MIT,DocumentCloud and Investigative Reporters & Editors; DocumentCloud and Investigative Reporters & Editors http://underscorejs.org; Jeremy Ashkenas; OpenJS Foundation and other contributors https://openjsf.org
 lodash.camelcase,lodash.camelcase,CC0-1.0 AND MIT,DocumentCloud and Investigative Reporters & Editors; DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>; DocumentCloud and Investigative Reporters & Editors http://underscorejs.org; Jeremy Ashkenas; jQuery Foundation and other contributors <https://jquery.org/>; jQuery Foundation and other contributors https://jquery.org
 lodash.debounce,lodash.debounce,MIT,DocumentCloud and Investigative Reporters & Editors; DocumentCloud and Investigative Reporters & Editors <http://underscorejs.org/>; Jeremy Ashkenas; jQuery Foundation and other contributors <https://jquery.org/>
@@ -966,10 +970,10 @@ log-update,log-update,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.c
 long,long,Apache-2.0,Daniel Wirtz; The Closure; The Closure Library Authors
 longest-streak,longest-streak,MIT,Titus Wormer
 loose-envify,loose-envify,MIT,Andres Suarez <zertosh@gmail.com>
+lru-cache,lru-cache,ISC,Isaac Z. Schlueter
 lru-cache,lru-cache,ISC,Isaac Z. Schlueter and Contributors
 lz-string,lz-string,MIT,Pieroxy <pieroxy@pieroxy.net>; Pivotal Labs; pieroxy
-make-dir,make-dir,MIT,Sindre Sorhus
-make-dir,make-dir,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+make-dir,make-dir,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 make-error,make-error,ISC,Julien Fontanet; Julien Fontanet (http://julien.isonoe.net)
 makeerror,makeerror,BSD-3-Clause,Naitik Shah; Naitik Shah.
 map-stream,map-stream,MIT,Dominic Tarr
@@ -1031,7 +1035,8 @@ mini-svg-data-uri,mini-svg-data-uri,MIT,Taylor Hunt
 minimatch,minimatch,ISC,Isaac Z. Schlueter
 minimatch,minimatch,ISC,Isaac Z. Schlueter and Contributors
 minimist,minimist,MIT,
-minipass,minipass,BlueOak-1.0.0,"Isaac Z. Schlueter; and Contributors; npm, Inc."
+minipass,minipass,BlueOak-1.0.0,Isaac Z. Schlueter
+minipass,minipass,ISC,"Isaac Z. Schlueter; and Contributors; npm, Inc."
 minizlib,minizlib,MIT,"Isaac Z. Schlueter and Contributors; Joyent, Inc. and other Node contributors"
 mkdirp,mkdirp,MIT,James Halliday (mail@substack.net) and Isaac Z. Schlueter (i@izs.me)
 module-details-from-path,module-details-from-path,MIT,Thomas Watson Steen
@@ -1053,10 +1058,11 @@ next,next,MIT,"-19 Ionica Bizau <bizauionica@gmail.com> (https://ionicabizau.net
 next-auth,next-auth,ISC,Iain Collins
 next-remove-imports,next-remove-imports,MIT,kenny wang
 node-addon-api,node-addon-api,MIT,Node.js
-node-addon-api,node-addon-api,MIT,Node.js
+node-addon-api,node-addon-api,MIT,nodejs
 node-exports-info,node-exports-info,MIT,Inspect JS
 node-fetch,node-fetch,MIT,David Frank
 node-fetch-native,node-fetch-native,MIT,Diwank Singh Tomer and other contributors.; Matteo Collina and Undici contributors; Mattias Buelens; Nathan Rajlich <nathan@tootallnate.net>; Node Fetch Team; Pooya Parsa <pooya@pi0.io>; Toru Nagashima
+node-gyp-build,node-gyp-build,MIT,Mathias Buus
 node-gyp-build,node-gyp-build,MIT,Mathias Buus
 node-int64,node-int64,MIT,Robert Kieffer
 node-mocks-http,node-mocks-http,MIT,Howard Abrams
@@ -1072,6 +1078,7 @@ nwsapi,nwsapi,MIT,Diego Perini; Diego Perini (http://www.iport.it/)
 nypm,nypm,MIT,Pooya Parsa <pooya@pi0.io>
 oauth,oauth,MIT,<> Permission; Andrew Kepert; Lostinet; Paul Johnston . Other contributors Greg Holt; Ydnar
 object-assign,object-assign,MIT,Sindre Sorhus; Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+object-hash,object-hash,MIT,Scott Puleo
 object-hash,object-hash,MIT,object-hash contributors
 object-inspect,object-inspect,MIT,James Halliday
 object-is,object-is,MIT,Jordan Harband
@@ -1095,9 +1102,9 @@ ospath,ospath,MIT,
 outvariant,outvariant,MIT,Artem Zakharchenko
 own-keys,own-keys,MIT,Jordan Harband
 p-limit,p-limit,MIT,Sindre Sorhus
-p-limit,p-limit,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+p-limit,p-limit,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 p-locate,p-locate,MIT,Sindre Sorhus
-p-locate,p-locate,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+p-locate,p-locate,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 p-map,p-map,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 p-try,p-try,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 pac-proxy-agent,pac-proxy-agent,MIT,Nathan Rajlich <nathan@tootallnate.net>
@@ -1109,7 +1116,6 @@ parent-module,parent-module,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre
 parse-entities,parse-entities,MIT,Titus Wormer
 parse-json,parse-json,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 parse-numeric-range,parse-numeric-range,ISC,Euank <euank@euank.com>
-parse5,parse5,MIT,Ivan Nikulin
 parse5,parse5,MIT,Ivan Nikulin (ifaaan@gmail.com; https://github.com/inikulin)
 parseurl,parseurl,MIT,Douglas Christopher Wilson; Douglas Christopher Wilson <doug@somethingdoug.com>; Jonathan Ong; Jonathan Ong <me@jongleberry.com>
 path-exists,path-exists,MIT,Sindre Sorhus
@@ -1119,6 +1125,7 @@ path-key,path-key,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 path-parse,path-parse,MIT,Javier Blanco; Javier Blanco (http://jbgutierrez.info)
 path-scurry,path-scurry,BlueOak-1.0.0,Isaac Z. Schlueter
 path-to-regexp,path-to-regexp,MIT,Blake Embrey (hello@blakeembrey.com)
+path-to-regexp,path-to-regexp,MIT,pillarjs
 path-type,path-type,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 pathe,pathe,MIT,"Fabio Spampinato; Joyent, Inc. and other Node contributors; Pooya Parsa <pooya@pi0.io>"
 pause-stream,pause-stream,MIT OR Apache-2.0,Dominic Tarr
@@ -1134,7 +1141,8 @@ pkg-dir,pkg-dir,MIT,Sindre Sorhus
 pkg-dir,pkg-dir,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 pkg-types,pkg-types,MIT,"Joyent, Inc. and other Node contributors; Pooya Parsa <pooya@pi0.io>"
 possible-typed-array-names,possible-typed-array-names,MIT,Jordan Harband
-postcss,postcss,MIT,Andrey Sitnik <andrey@sitnik.es>
+postcss,postcss,MIT,Andrey Sitnik
+postcss,postcss,MIT,Andrey Sitnik <andrey@sitnik.ru>
 postcss-import,postcss-import,MIT,Jason Campbell & Kevin Martensson; Maxime Thirouin
 postcss-js,postcss-js,MIT,Andrey Sitnik <andrey@sitnik.ru>
 postcss-load-config,postcss-load-config,MIT,Michael Ciniawsky <michael.ciniawsky@gmail.com>
@@ -1148,8 +1156,7 @@ prelude-ls,prelude-ls,MIT,George Zahariev
 prettier,prettier,MIT,"Alex Bell; Alexey Raspopov; Andrea Giammarchi; Andrew Bradley; Andrew Powell <andrew@shellscape.org>; Andrey Sitnik <andrey@sitnik.ru>; Anton Verinov; Aseem Kishore; Ben Briggs <beneb.info@gmail.com> (http://beneb.info); Ben Noordhuis; Brian Donovan; Contributors; Dave Justice; David Clark; Denis Malinochkin; Denys Kniazevych <webschik@gmail.com>; Dmitry Ivanov; Dominic Tarr; EditorConfig Team; Eemeli Aro <eemeli@gmail.com>; Elan Shanker; Elijah Insua; Evgeny Poberezkin; Facebook, Inc. and its affiliates; Feross Aboukhadijeh; GQr 0; GraphQL Contributors; Heather Arthur <fayearthur@gmail.com>; Ika <ikatyang@gmail.com> (https://github.com/ikatyang); Isaac Z. Schlueter; Isaac Z. Schlueter and Contributors; JD Ballard; JS Foundation and other contributors; James Halliday; James Halliday (mail@substack.net); James Long and contributors; Javier Blanco; Jon Schlinkert; Joshua Holbrook; Joyent, Inc. and other Node contributors; Julian Gruber <julian@juliangruber.com>; KFlash and others; Kael Zhang <i@kael.me>; Kat Marchan; Kevin Decker <kpdecker@gmail.com>; Kevin Martensson <kevinmartensson@gmail.com>; Klaus Meinhardt; Kostiantyn Denysov; Liucw; Made With MOXY Lda; Martin Munoz and contributors; Mathias Bynens <https://mathiasbynens.be/>; Matteo Collina; Matteo Collina <matteo.collina@gmail.com>; Microsoft Corporation; Mikola Lysenko; Object.keys(V).forEach function C; Open JS Foundation; Pat Sissons <patricksissons@gmail.com>; Paul Vorbach <paul@vorba.ch>; Permission; Raynos; Rebecca Turner <me@re-becca.org>; Roy Riojas; Sam Verschueren <sam.verschueren@gmail.com>; Sebastian McKenzie and other contributors; Simon Lydell; Sindre Sorhus; Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com); Stefan Thomas; Stephen Sugden <me@stephensugden.com> (stephensugden.com); Teambition; Thiago de Arruda; Thomas Watson Steen; Thorsten Lorenz; Tilde, Inc.; Titus Wormer; Titus Wormer <tituswormer@gmail.com>; Yehuda Katz and contributors; and Contributors; and later; and others; by Ingvar Stepanyan; by Jun Woong; by various contributors; contributors http://kael.me; ehmicky <ehmicky@gmail.com>; https://js.foundation; npm, Inc.; r(F3) MQr; these people; typescript-eslint and other contributors; xA9 Denis Pushkarev"
 prettier-plugin-tailwindcss,prettier-plugin-tailwindcss,MIT,". Did; Adam Wathan; Ben Newman <bn@cs.stanford.edu>; Christopher Quadflieg; Contributors (https://github.com/sveltejs/prettier-plugin-svelte/graphs/contributors); Facebook, Inc.; Guy Gascoigne-Piggford; Hossein Mohammadi; IRIDE Monad <iride.monad@gmail.com>; Jon Schlinkert; Jonathan Neal; Jonathan Reinink; Luke Edwards <luke.edwards05@gmail.com> (lukeed.com); Mathias Bynens <https://mathiasbynens.be/>; Nate Moore; Nicolas Gallagher; Niklas Portmann; Renke Grunwald; Shopify Inc.; Shuhei Hayashibara; Simon Hanisch; Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com); Tailwind Labs Inc.; Tailwind Labs, Inc.; object-hash contributors"
 pretty-bytes,pretty-bytes,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-pretty-format,pretty-format,MIT,"Facebook, Inc. and its affiliates"
-pretty-format,pretty-format,MIT,James Kyle
+pretty-format,pretty-format,ISC AND MIT,James Kyle <me@thejameskyle.com>
 prisma,prisma,Apache-2.0,Tim Suchanek
 process-nextick-args,process-nextick-args,MIT,Calvin Metcalf
 promise-polyfill,promise-polyfill,MIT,Forbes Lindesay; Taylor Hakes
@@ -1176,11 +1183,13 @@ rc,rc,Apache-2.0 OR BSD-2-Clause OR MIT OR (Apache-2.0 AND BSD-2-Clause) OR (Apa
 rc9,rc9,MIT,Hugh Kennedy; Pooya Parsa <pooya@pi0.io>
 react,react,MIT,"Facebook, Inc. and its affiliates"
 react-dom,react-dom,MIT,"Facebook, Inc. and its affiliates; Ka; http://www.w3.org//xhtml"
-react-is,react-is,MIT,"Facebook, Inc. and its affiliates; Facebook, Inc. and its affiliates."
+react-is,react-is,MIT,"Facebook, Inc. and its affiliates"
+react-is,react-is,MIT,react
 react-markdown,react-markdown,MIT,"Espen Hovlandsdal; Facebook, Inc. and its affiliates"
 read-cache,read-cache,MIT,Bogdan Chadkin; Bogdan Chadkin <trysound@yandex.ru>
 readable-stream,readable-stream,MIT,"Joyent, Inc. and other Node contributors; Node.js contributors"
 readdirp,readdirp,MIT,Paul Miller ( https://paulmillr.com ); Paul Miller (https://paulmillr.com); Paul Miller <https://paulmillr.com>; Thorsten Lorenz
+readdirp,readdirp,MIT,Thorsten Lorenz
 redent,redent,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 reflect.getprototypeof,reflect.getprototypeof,MIT,ECMAScript Shims
 refractor,refractor,MIT,Lea Verou; Titus Wormer; Titus Wormer <tituswormer@gmail.com>
@@ -1208,21 +1217,24 @@ require-directory,require-directory,MIT,Troy Goode <troygoode@gmail.com>
 require-from-string,require-from-string,MIT,Vsevolod Strukchinsky (http://github.com/floatdrop); Vsevolod Strukchinsky <floatdrop@gmail.com>
 requires-port,requires-port,MIT,Arnout Kazemier; Unshift.io
 resolve,resolve,MIT,James Halliday
+resolve,resolve,MIT,James Halliday
 resolve-cwd,resolve-cwd,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 resolve-from,resolve-from,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 resolve-pkg-maps,resolve-pkg-maps,MIT,Hiroki Osame <hiroki.osame@gmail.com>
 resolve.exports,resolve.exports,MIT,Luke Edwards (https://lukeed.com); Luke Edwards <luke.edwards05@gmail.com> (lukeed.com)
 restore-cursor,restore-cursor,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 retry,retry,MIT,Tim Koschutzki (tim@debuggable.com) Felix Geisendorfer (felix@debuggable.com)
+retry,retry,MIT,Tim Koschützki
 retry-request,retry-request,MIT,Stephen Sawchuk
 reusify,reusify,MIT,Matteo Collina
 rfdc,rfdc,MIT,David Mark Clements <david.mark.clements@gmail.com>
 rimraf,rimraf,ISC,Isaac Z. Schlueter and Contributors
 run-async,run-async,MIT,Simon Boudrias
 run-parallel,run-parallel,MIT,Feross Aboukhadijeh; Feross Aboukhadijeh (http://feross.org)
-rxjs,rxjs,Apache-2.0,"Google, Inc.; Microsoft Corp. and contributors; Microsoft Corporation; Netflix, Inc."
+rxjs,rxjs,Apache-2.0,"Google Inc.; Google, Inc.; Microsoft Corp. and contributors; Microsoft Corporation; Netflix, Inc.; Sa"
 sade,sade,MIT,Luke Edwards (https://lukeed.com); Luke Edwards <luke.edwards05@gmail.com> (https://lukeed.com)
 safe-array-concat,safe-array-concat,MIT,Jordan Harband
+safe-buffer,safe-buffer,MIT,Feross Aboukhadijeh
 safe-buffer,safe-buffer,MIT,Feross Aboukhadijeh; Feross Aboukhadijeh (http://feross.org)
 safe-push-apply,safe-push-apply,MIT,Jordan Harband
 safe-regex-test,safe-regex-test,MIT,Jordan Harband
@@ -1259,10 +1271,10 @@ source-map,source-map,BSD-3-Clause,Mozilla Foundation and contributors; The Clos
 source-map,source-map,BSD-3-Clause,Nick Fitzgerald
 source-map-js,source-map-js,BSD-3-Clause,Mozilla Foundation and contributors; The Closure Compiler Authors
 source-map-support,source-map-support,MIT,Evan Wallace
-source-map-support,source-map-support,MIT,Evan Wallace
+source-map-support,source-map-support,MIT,evanw
 space-separated-tokens,space-separated-tokens,MIT,Titus Wormer; Titus Wormer <tituswormer@gmail.com>
 split,split,MIT,Dominic Tarr
-sprintf-js,sprintf-js,BSD-3-Clause,Alexandru Marasteanu <hello@alexei.ro>
+sprintf-js,sprintf-js,BSD-3-Clause,Alexandru Marasteanu
 ssh2,ssh2,MIT,Brian White
 ssh2-streams,ssh2-streams,MIT,Brian White; Brian White.; Tom Wu
 sshpk,sshpk,MIT,"Joyent, Inc."
@@ -1274,10 +1286,10 @@ stream-combiner,stream-combiner,MIT,Dominic Tarr
 stream-events,stream-events,MIT,
 stream-shift,stream-shift,MIT,Mathias Buus
 streamsearch,streamsearch,MIT,Brian White
-streamsearch,streamsearch,MIT,Brian White; Brian White.
 strict-event-emitter,strict-event-emitter,MIT,
 string-length,string-length,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
-string-width,string-width,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+string-width,string-width,MIT,Sindre Sorhus
+string-width,string-width,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 string-width-cjs,npm:string-width-cjs,,
 string.prototype.includes,string.prototype.includes,MIT,Mathias Bynens <https://mathiasbynens.be/>; Mathias Bynens https://mathiasbynens.be
 string.prototype.matchall,string.prototype.matchall,MIT,Jordan Harband
@@ -1287,26 +1299,28 @@ string.prototype.trimend,string.prototype.trimend,MIT,Khaled Al-Ansari
 string.prototype.trimstart,string.prototype.trimstart,MIT,Khaled Al-Ansari
 string_decoder,string_decoder,MIT,"Joyent, Inc. and other Node contributors; Node.js contributors"
 stringify-entities,stringify-entities,MIT,Titus Wormer
-strip-ansi,strip-ansi,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+strip-ansi,strip-ansi,MIT,Sindre Sorhus
+strip-ansi,strip-ansi,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 strip-ansi-cjs,npm:strip-ansi-cjs,,
 strip-bom,strip-bom,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 strip-final-newline,strip-final-newline,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 strip-indent,strip-indent,MIT,Sindre Sorhus (https://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
-strip-json-comments,strip-json-comments,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+strip-json-comments,strip-json-comments,MIT,Sindre Sorhus (http://sindresorhus.com); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 strnum,strnum,MIT,Natural Intelligence
 stubs,stubs,MIT,
 style-to-object,style-to-object,MIT,Menglin Mark Xu <mark@remarkablemark.org>
 styled-jsx,styled-jsx,MIT,"Michael Mclaughlin <M8ch88l@gmail.com> https://github.com/MikeMcl/big.js/LICENCE; Mozilla Foundation and contributors; The Closure Compiler Authors; Vercel, Inc.; https://github.com/coox/styled-jsx-css-loader/blob/97a38e90dddf2c4b066e9247db0612c8f95302de/index.js"
 sucrase,sucrase,MIT,various; various contributors
 superjson,superjson,MIT,Simon Knott and superjson contributors
-supports-color,supports-color,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+supports-color,supports-color,MIT,Sindre Sorhus
+supports-color,supports-color,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 supports-hyperlinks,supports-hyperlinks,MIT,James Talmage (https://github.com/jamestalmage); James Talmage <james@talmage.io>
 supports-preserve-symlinks-flag,supports-preserve-symlinks-flag,MIT,Inspect JS
 symbol-tree,symbol-tree,MIT,Joris van der Wel
 tailwindcss,tailwindcss,MIT,"Adam Wathan; Bogdan Chadkin <trysound@yandex.ru>; Jonathan Neal; Jonathan Reinink; Nicolas Gallagher; Robert Eisele (robert@raw.org); Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com); Tailwind Labs, Inc."
 tapable,tapable,MIT,JS Foundation and other contributors
 tar,tar,ISC,Isaac Z. Schlueter and Contributors
-techstories_ci_testvisibility_workshop,techstories_ci_testvisibility_workshop,MIT,"Adam Wathan; Aditya Yadav; Alex Johansson; Andres Suarez; Andrey Sitnik; Andrey Sitnik and other contributors; Anton Kastritskiy; Ari Porad; Artem Zakharchenko; Aseem Kishore, and others; Auth0, Inc.; Balazs Orban; Benjamin Coe, Isaac Z. Schlueter, and Contributors; Benjamin Tan; Blake Embrey; Bogdan Chadkin; Brian Donovan; Brian White; Brian Woodward; Caolan McMahon; Charlie Robbins, Jarrett Cruger & the Contributors; Cherry; Christopher Jeffrey; CoderPuppy; Colin McDonnell; Contributors; Corporation for National Research Initiatives; Cyril Wanner; Dan Flettre; Daniel Wirtz; DataDog Inc.; Datadog, Inc.; Dave Justice; Dave Porter; David Frank; David Mark Clements; Denis Malinochkin; Devon Govett; Dmitry Ivanov; Domenic Denicola; Dominic Tarr; Douglas Christopher Wilson; Dulin Marat; Eemeli Aro; Effectful Technologies Inc; Einar Otto Stangvik; Elan Shanker; Elan Shanker, Blaine Bublitz , Eric Schoffstall and other contributors; Elan Shanker, Paul Miller; Eli Skeggs, Akseli Palen, DataDog, Inc.; Espen Hovlandsdal; Euank; Eugene Sharygin; Evan Wallace; Evgeny Poberezkin; Fabio Spampinato; Facebook, Inc.; Facebook, Inc. and its affiliates; Fair Oaks Labs, Inc.; Felix Bohm; Feross Aboukhadijeh; Feross Aboukhadijeh, and other contributors; Filip Skokan; Fredrik Nicol; Gary Court until; Georg Tavonius; Glen Maddern; Google Inc.; Google LLC; Guy Bedford; Heather Arthur; Hugh Kennedy; Iain Collins; Inspect JS; Ionica Bizau; Isaac Z. Schlueter; Isaac Z. Schlueter and Contributors; Isaac Z. Schlueter, Ben Noordhuis, and Contributors; Ivan Nikulin; JS Foundation and other contributors; James Halliday; James Halliday and Isaac Z. Schlueter; James Kyle; James Talmage; Jason Miller; Javier Blanco; Jed Watson; Jeremy Ashkenas, DocumentCloud and Investigative Reporters & Editors; John Hiesey; John Hurliman; John-David Dalton; Jon Schlinkert; Jonathan Neal; Jonathan Ong; Jonathan Ong and Contributors; Jonathan Ong and contributors; Jonathan Reinink; Jordan Harband; Jordan Harband and contributors; Jorge Bucaran; Josh Junon; Joyent Inc.; Joyent, Inc. and other Node contributors; Julian Gruber; Justin Ridgewell; Kat Marchan; Kevin Beaty; Kevin Decker; Kevin Martensson; Kilian Valkhof; Lea Verou; Leonardo Quixada; Linus Unneback; Logan Smyth; LongYinan; Luca Ban; Luis Couto; Luis Rudge; Luke Edwards; Made With MOXY Lda; Mapbox; Mark Dalgleish; Mark Wubben; Mathias Buus; Matteo Collina; Matteo Collina and Undici contributors; Mauro Bringolf; Maxime Thirouin, Jason Campbell & Kevin Martensson; Menglin Mark Xu; Meta Platforms, Inc. and affiliates; Michael Ciniawsky; Microsoft; Microsoft Corporation; Mihai Bazon; MooYeol Prescott Lee; Mozilla Foundation and contributors; Nate Moore; Nathan Rajlich; Nicholas Campbell; Nicolas DUBIEN; Nicolas Gallagher; Node Fetch Team; Node.js; Node.js contributors; Oleksii Raspopov, Kostiantyn Denysov, Anton Verinov; Paul Miller; Paul Miller Elan Shanker; Philipp Dunkel, Ben Noordhuis, Elan Shankar, Paul Miller; Pooya Parsa; Python Software Foundation; Raynos; Rebecca Stevens; Rebecca Turner; Rich Harris; Robert Kieffer and other contributors; Roman Shtylman; Scott Motte; Sebastian Mayr; Sebastian McKenzie and other contributors; Sergey Rubanov; Simon Knott and superjson contributors; Simon Lydell; Sindre Sorhus; Sindre Sorhus Paul Miller; Squirrel Chat et al; Stefan Thomas; Stephen Sugden; Steven Vachon; Stichting Mathematisch Centrum Amsterdam, The Netherlands; Suguru Motegi; Sven Sauleau; TJ Holowaychuk; Tailwind Labs, Inc.; Tanner Linsley; Tao Qiufeng; Taylor Hunt; Teambition; The Fastify Team; The Obvious Corporation; Thomas Watson; Thomas Watson Steen; Thorsten Lorenz; Thorsten Lorenz, Paul Miller; Tim Koschutzki Felix Geisendorfer; Timothy; Tinylibs; Titus Wormer; Tobias Koppers; Toru Nagashima; Vercel, Inc.; Victor Felder; Vitaly Puzrin; Vsevolod Strukchinsky; Xiao Di Diao Diao; Yahoo! Inc.; Yusuke Suzuki; crypto-browserify; jQuery Foundation and other contributors; kaelzhang , contributors; npm, Inc.; npm, Inc., Isaac Z. Schlueter, and Contributors; object-hash contributors; these people; uiw; various contributors"
+techstories_ci_testvisibility_workshop,techstories_ci_testvisibility_workshop,MIT,DataDog
 teeny-request,teeny-request,Apache-2.0,Google LLC
 terminal-link,terminal-link,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
 terser,terser,BSD-2-Clause,Mihai Bazon <mihai.bazon@gmail.com>
@@ -1326,7 +1340,6 @@ tmpl,tmpl,BSD-3-Clause,Naitik Shah
 to-regex-range,to-regex-range,MIT,Jon Schlinkert; Jon Schlinkert (https://github.com/jonschlinkert); Jon Schlinkert (https://github.com/jonschlinkert).; Jon Schlinkert.
 tough-cookie,tough-cookie,BSD-3-Clause,"Phil Booth; Salesforce.com, Inc."
 tr46,tr46,MIT,Sebastian Mayr
-tr46,tr46,MIT,Sebastian Mayr
 trim-lines,trim-lines,MIT,Titus Wormer
 trough,trough,MIT,Titus Wormer; Titus Wormer <tituswormer@gmail.com>
 ts-interface-checker,ts-interface-checker,Apache-2.0,"Dmitry S, Grist Labs"
@@ -1342,7 +1355,7 @@ tweetnacl,tweetnacl,Unlicense,
 typanion,typanion,MIT,Mael Nison
 type-check,type-check,MIT,George Zahariev
 type-detect,type-detect,MIT,Jake Luer <jake@alogicalparadox.com> (http://alogicalparadox.com); jake luer <jake@alogicalparadox.com>
-type-fest,type-fest,CC0-1.0 OR MIT OR (CC0-1.0 AND MIT),Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
+type-fest,type-fest,CC0-1.0 AND MIT,Sindre Sorhus <sindresorhus@gmail.com> (https:/sindresorhus.com)
 type-is,type-is,MIT,Douglas Christopher Wilson; Douglas Christopher Wilson <doug@somethingdoug.com>; Jonathan Ong; Jonathan Ong <me@jongleberry.com>
 typed-array-buffer,typed-array-buffer,MIT,Jordan Harband
 typed-array-byte-length,typed-array-byte-length,MIT,Inspect JS
@@ -1350,7 +1363,7 @@ typed-array-byte-offset,typed-array-byte-offset,MIT,Inspect JS
 typed-array-length,typed-array-length,MIT,Inspect JS
 typescript,typescript,Apache-2.0,"Beihang) Disclaimers; ERCIM; Keio; Microsoft Corporation; The Khronos Group Inc.; Unicode, Inc.; WHATWG; YEAR W3C(r) (MIT; by W3C"
 unbox-primitive,unbox-primitive,MIT,Jordan Harband
-undici-types,undici-types,MIT,"Brian White; Ethan Arrowood; Matteo Collina and Undici contributors; Node Fetch Team; above Paolo Insogna, NearForm and other contributors"
+undici-types,undici-types,MIT,nodejs
 unicode-canonical-property-names-ecmascript,unicode-canonical-property-names-ecmascript,MIT,Mathias Bynens <https://mathiasbynens.be/>
 unicode-match-property-ecmascript,unicode-match-property-ecmascript,MIT,Mathias Bynens <https://mathiasbynens.be/>
 unicode-match-property-value-ecmascript,unicode-match-property-value-ecmascript,MIT,Mathias Bynens <https://mathiasbynens.be/>
@@ -1384,6 +1397,7 @@ w3c-xmlserializer,w3c-xmlserializer,MIT,Sebastian Mayr
 wait-on,wait-on,MIT,Jeff Barczewski
 walker,walker,Apache-2.0,Naitik Shah
 watchpack,watchpack,MIT,JS Foundation and other contributors
+watchpack,watchpack,MIT,Tobias Koppers @sokra
 wcwidth,wcwidth,MIT,by Jun Woong
 web-encoding,web-encoding,MIT,
 web-namespaces,web-namespaces,MIT,Titus Wormer; Titus Wormer <tituswormer@gmail.com>
@@ -1393,6 +1407,7 @@ webpack-sources,webpack-sources,MIT,JS Foundation and other contributors
 whatwg-encoding,whatwg-encoding,MIT,Domenic Denicola <d@domenic.me>
 whatwg-fetch,whatwg-fetch,MIT,"GitHub, Inc."
 whatwg-mimetype,whatwg-mimetype,MIT,Domenic Denicola <d@domenic.me>
+whatwg-url,whatwg-url,MIT,Sebastian Mayr
 whatwg-url,whatwg-url,MIT,Sebastian Mayr; extraPathPercentEncodeSet.has
 which,which,ISC,Isaac Z. Schlueter and Contributors
 which-boxed-primitive,which-boxed-primitive,MIT,Jordan Harband
@@ -1402,11 +1417,11 @@ which-typed-array,which-typed-array,MIT,Jordan Harband
 wide-align,wide-align,ISC,Rebecca Turner <me@re-becca.org>
 word-wrap,word-wrap,MIT,Jon Schlinkert; Jon Schlinkert (https://github.com/jonschlinkert)
 wrap-ansi,wrap-ansi,MIT,Sindre Sorhus
-wrap-ansi,wrap-ansi,MIT,Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+wrap-ansi,wrap-ansi,MIT,Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)
 wrap-ansi-cjs,npm:wrap-ansi-cjs,,
 wrappy,wrappy,ISC,Isaac Z. Schlueter and Contributors
 write-file-atomic,write-file-atomic,ISC,Rebecca Turner
-ws,ws,MIT,Einar Otto Stangvik <einaros@gmail.com>
+ws,ws,MIT,Arnout Kazemier and contributors; Einar Otto Stangvik <einaros@gmail.com>; Luigi Pinca and contributors
 xml-name-validator,xml-name-validator,Apache-2.0,
 xml2js,xml2js,MIT,
 xmlbuilder,xmlbuilder,LicenseRef-scancode-unicode AND MIT,Ozgur Ozcitak

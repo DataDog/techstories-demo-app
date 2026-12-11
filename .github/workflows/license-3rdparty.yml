@@ -72,6 +72,7 @@ jobs:
             --format csv \
             --output-dir "${sbom_dir}" \
             --no-gopkg-strategy \
+            --no-scancode-strategy \
             --use-mirrors "${MIRROR_FILE}" \
             "${REPO_URL}"
 
