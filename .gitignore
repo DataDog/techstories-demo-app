@@ -20,6 +20,10 @@ next-env.d.ts
 # production
 /build
 
+# OSPO / license tooling (local venv)
+.venv-ddla
+.oss-readiness
+
 # misc
 .DS_Store
 *.pem
@@ -41,6 +45,9 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# prisma generated client
+/src/generated/
 
 db_data
 .npm

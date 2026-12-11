@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Datadog Learning Center
+    url: https://learn.datadoghq.com/
+    about: Training and labs that use this demo application.
+  - name: Datadog Support
+    url: https://docs.datadoghq.com/help/
+    about: Product issues are not handled in this repository.

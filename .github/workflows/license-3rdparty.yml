@@ -1,0 +1,100 @@
+name: License third party
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package-lock.json"
+      - "package.json"
+      - "services/quotes_api/package.json"
+      - "services/quotes_api/package-lock.json"
+      - "LICENSE-3rdparty.csv"
+      - "scripts/regenerate-license-3rdparty.sh"
+      - "scripts/normalize-license-3rdparty-csv.py"
+      - ".github/workflows/license-3rdparty.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  license-3rdparty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install Node dependencies
+        run: |
+          npm ci
+          npm ci --prefix services/quotes_api
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Generate and compare LICENSE-3rdparty.csv
+        env:
+          REPO_URL: https://github.com/${{ github.repository }}
+          MIRROR_FILE: ${{ runner.temp }}/ddla-workspace-mirror.json
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python -m pip install --upgrade pip
+          pip install "datadog-license-attribution==0.11.0"
+
+          mirror_file="${RUNNER_TEMP}/ddla-workspace-mirror.json"
+          python3 <<'PY'
+          import json
+          import os
+
+          workspace = os.environ["GITHUB_WORKSPACE"]
+          repo_url = os.environ["REPO_URL"]
+          mirror_file = os.environ["MIRROR_FILE"]
+          payload = [
+              {
+                  "original_url": repo_url,
+                  "mirror_url": f"file://{workspace}",
+              }
+          ]
+          with open(mirror_file, "w", encoding="utf-8") as handle:
+              json.dump(payload, handle)
+          PY
+
+          sbom_dir=$(mktemp -d)
+          dd-license-attribution generate-sbom \
+            --format csv \
+            --output-dir "${sbom_dir}" \
+            --no-gopkg-strategy \
+            --no-scancode-strategy \
+            --use-mirrors "${MIRROR_FILE}" \
+            "${REPO_URL}"
+
+          raw="$(find "${sbom_dir}" -name '*.csv' | head -1)"
+          if [[ -z "${raw}" ]]; then
+            echo "::error::dd-license-attribution did not produce a CSV report."
+            exit 1
+          fi
+
+          line_count="$(wc -l < "${raw}" | tr -d ' ')"
+          if [[ "${line_count}" -lt 100 ]]; then
+            echo "::error::SBOM too small (${line_count} lines). Run npm ci locally and ./scripts/regenerate-license-3rdparty.sh with USE_WORKSPACE_MIRROR=1."
+            exit 1
+          fi
+
+          python3 scripts/normalize-license-3rdparty-csv.py \
+            "${raw}" \
+            /tmp/LICENSE-3rdparty.generated.csv
+
+          if ! python3 scripts/compare-license-3rdparty-csv.py \
+            LICENSE-3rdparty.csv \
+            /tmp/LICENSE-3rdparty.generated.csv; then
+            echo "::error::LICENSE-3rdparty.csv is out of date (dependency component set drift). Run USE_WORKSPACE_MIRROR=1 ./scripts/regenerate-license-3rdparty.sh and commit the result."
+            exit 1
+          fi

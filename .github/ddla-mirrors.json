@@ -1,0 +1,9 @@
+[
+  {
+    "original_url": "https://github.com/DataDog/techstories-demo-app",
+    "mirror_url": "https://github.com/DataDog/techstories-demo-app",
+    "ref_mapping": {
+      "branch:main": "branch:feature/TRAIN-4451-update-dependencies"
+    }
+  }
+]
