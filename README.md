@@ -129,7 +129,7 @@ For broader dependency sweeps, prefer patch/minor updates within the same major 
 
 ### Open source compliance (OSPO)
 
-Licensing and third-party attribution are described in [CONTRIBUTING.md](CONTRIBUTING.md#open-source-compliance-ospo). Regenerate `LICENSE-3rdparty.csv` with `./scripts/regenerate-license-3rdparty.sh` after lockfile changes. Use [repo-compliance / oss-readiness](https://datadoghq.atlassian.net/wiki/spaces/OS/pages/6383534452/Repo+compliance+Claude+Plugin) before an OSPO review in [#opensource](https://dd.enterprise.slack.com/archives/C5SQHB3LZ).
+Licensing and third-party attribution are described in [CONTRIBUTING.md](CONTRIBUTING.md#open-source-compliance-ospo). Regenerate `LICENSE-3rdparty.csv` with `./scripts/regenerate-license-3rdparty.sh` after lockfile changes; CI verifies it in [`.github/workflows/license-3rdparty.yml`](.github/workflows/license-3rdparty.yml). Use [repo-compliance / oss-readiness](https://datadoghq.atlassian.net/wiki/spaces/OS/pages/6383534452/Repo+compliance+Claude+Plugin) before an OSPO review in [#opensource](https://dd.enterprise.slack.com/archives/C5SQHB3LZ).
 
 ## How do I run TechStories?
 

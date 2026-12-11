@@ -1,0 +1,45 @@
+name: License third party
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package-lock.json"
+      - "package.json"
+      - "services/quotes_api/package.json"
+      - "services/quotes_api/package-lock.json"
+      - "LICENSE-3rdparty.csv"
+      - "scripts/regenerate-license-3rdparty.sh"
+      - "scripts/normalize-license-3rdparty-csv.py"
+      - ".github/workflows/license-3rdparty.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  license-3rdparty:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: DataDog/dd-license-attribution@f025f53ce202709ca4d4720a837b6380d99dc126 # v0.11.0
+        id: ddla
+        with:
+          compare: "false"
+          gopkg-strategy: "false"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          package-version: "0.11.0"
+
+      - name: Compare committed LICENSE-3rdparty.csv
+        run: |
+          python3 scripts/normalize-license-3rdparty-csv.py \
+            "${{ steps.ddla.outputs.sbom-path }}" \
+            /tmp/LICENSE-3rdparty.generated.csv
+          if ! diff -u LICENSE-3rdparty.csv /tmp/LICENSE-3rdparty.generated.csv; then
+            echo "::error::LICENSE-3rdparty.csv is out of date. Run ./scripts/regenerate-license-3rdparty.sh and commit the result."
+            exit 1
+          fi

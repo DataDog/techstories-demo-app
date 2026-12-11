@@ -31,4 +31,6 @@ After dependency changes, refresh `LICENSE-3rdparty.csv`:
 
 The script calls [`dd-license-attribution`](https://github.com/DataDog/dd-license-attribution), then normalizes output to the OSPO CSV layout. Regeneration scans `https://github.com/DataDog/techstories-demo-app` on the default branch; merge dependency PRs to `main` before regenerating, or set `USE_DDLA_MIRRORS=1` when `.github/ddla-mirrors.json` maps `main` to your feature branch.
 
+Pull requests that change `package-lock.json` run [`.github/workflows/license-3rdparty.yml`](.github/workflows/license-3rdparty.yml). The job regenerates the SBOM with `dd-license-attribution`, normalizes it to the OSPO CSV layout, and fails if it does not match the committed `LICENSE-3rdparty.csv`.
+
 Optional: run the **repo-compliance** plugin (`oss-readiness . --dry-run --yes`) in Claude Code before requesting OSPO review in [#opensource](https://dd.enterprise.slack.com/archives/C5SQHB3LZ).
