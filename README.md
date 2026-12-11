@@ -127,6 +127,10 @@ A TypeScript upgrade is **safe to merge** when the steps above pass on CI and yo
 
 For broader dependency sweeps, prefer patch/minor updates within the same major unless you have a migration guide (for example `dd-trace` 5→6, Prisma 7→8, Zod 3→4). Run the same verification stack after lockfile changes.
 
+### Open source compliance (OSPO)
+
+Licensing and third-party attribution are described in [CONTRIBUTING.md](CONTRIBUTING.md#open-source-compliance-ospo). Regenerate `LICENSE-3rdparty.csv` with `./scripts/regenerate-license-3rdparty.sh` after lockfile changes. Use [repo-compliance / oss-readiness](https://datadoghq.atlassian.net/wiki/spaces/OS/pages/6383534452/Repo+compliance+Claude+Plugin) before an OSPO review in [#opensource](https://dd.enterprise.slack.com/archives/C5SQHB3LZ).
+
 ## How do I run TechStories?
 
 TechStories is designed to be run directly on the host machine, as it was primarily built to demonstrate Datadog CI Test Optimization, but its other services can be run in containers using Docker Compose.
