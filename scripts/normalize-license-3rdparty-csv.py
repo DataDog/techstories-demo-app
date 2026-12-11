@@ -9,6 +9,14 @@ import sys
 from pathlib import Path
 
 
+def canonical_origin(component: str, origin: str) -> str:
+    component = component.strip()
+    origin = origin.strip()
+    if origin.startswith("https://github.com/") and component:
+        return component
+    return origin or component
+
+
 def flatten_field(value: str) -> str:
     value = value.strip()
     if not value:
@@ -30,14 +38,25 @@ def normalize(in_path: Path, out_path: Path) -> None:
         rows = []
         for row in reader:
             key_map = {k.lower(): v for k, v in row.items()}
+            component = key_map.get("component", "") or key_map.get("Component", "")
+            origin = key_map.get("origin", "") or key_map.get("Origin", "")
             rows.append(
                 {
-                    "Component": key_map.get("component", ""),
-                    "Origin": key_map.get("origin", ""),
+                    "Component": component,
+                    "Origin": canonical_origin(component, origin),
                     "License": flatten_field(key_map.get("license", "")),
                     "Copyright": flatten_field(key_map.get("copyright", "")),
                 }
             )
+
+    rows.sort(
+        key=lambda row: (
+            row["Component"],
+            row["Origin"],
+            row["License"],
+            row["Copyright"],
+        )
+    )
 
     with out_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(
