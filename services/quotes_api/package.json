@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "dd-trace": "5.124.0",
+    "dd-trace": "6.28.0",
     "express": "^4.21.2"
   }
 }

@@ -36,7 +36,7 @@
     "@trpc/server": "11.36.11",
     "@uiw/react-md-editor": "^4.2.6",
     "bcrypt": "^6.0.0",
-    "dd-trace": "5.124.0",
+    "dd-trace": "6.28.0",
     "dotenv": "^16.6.1",
     "next": "16.5.1",
     "next-auth": "5.0.0-beta.32",
