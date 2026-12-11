@@ -95,6 +95,7 @@ Run these from the repository root after `npm install` and `docker compose up -d
 | `npm run dev` | Dev server with `dd-trace` preloaded. |
 | `npm run db-prep` | Push schema, seed, regenerate Prisma client. |
 | `npm test` | All Jest suites under `src/__tests__`. |
+| `npm run test:components` | Component tests only (`src/__tests__/components`). |
 | `npm run test:integration` | Integration tests only (requires DB). |
 | `npm run test:ci` | CI parity: coverage, `--ci`, open-handle detection. |
 | `npm run test:coverage` | Jest with coverage report. |

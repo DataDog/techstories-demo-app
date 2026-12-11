@@ -20,7 +20,7 @@
     "test:integration": "NODE_OPTIONS=\"--max-old-space-size=12288 ${NODE_OPTIONS:-}\" jest src/__tests__/integration",
     "e2e": "cypress open --e2e",
     "e2e:headless": "start-server-and-test 'npm run dev' 3000 'cypress run --e2e --browser chromium --headless'",
-    "test:components": "jest --selectProjects components",
+    "test:components": "NODE_OPTIONS=\"--max-old-space-size=12288 ${NODE_OPTIONS:-}\" jest src/__tests__/components",
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
