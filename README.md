@@ -65,6 +65,67 @@ Includes intentionally flaky tests to simulate real-world scenarios:
 
 These tests help identify potential issues in production environments.
 
+## Requirements and pinned versions
+
+Use `package.json`, `package-lock.json`, and `.nvmrc` as the source of truth. The table below summarizes what this repo expects today (update this table when you bump major tooling).
+
+| Component | Version / constraint | Where defined |
+|-----------|----------------------|---------------|
+| Node.js | 26+ (`engines`) | `.nvmrc`, `package.json#engines` |
+| TypeScript | Pinned (e.g. `7.0.2`) | `package.json` devDependencies |
+| Next.js | Pinned (e.g. `16.5.x`) | `package.json` |
+| React | Pinned (e.g. `19.3.x`) | `package.json` |
+| Prisma ORM | 7.x + driver adapter | `package.json`, `prisma/schema.prisma` (`moduleFormat = "cjs"` for Jest) |
+| PostgreSQL (Docker) | `postgres:18.6` | `docker-compose.yml` |
+| Auth | Auth.js v5 (`next-auth` beta) | `src/server/auth.ts` |
+| Datadog APM | `dd-trace` 6.x | `package.json`, `services/quotes_api` |
+| Datadog RUM / Logs | `@datadog/browser-*` 7.x | `src/pages/_app.tsx` |
+| Jest / Cypress | 30.x / 15.x | `package.json` |
+
+npm install uses `.npmrc` with `legacy-peer-deps=true` because TypeScript 7 is ahead of published peer ranges for `@typescript-eslint/*` and `ts-jest`. Do not remove that flag until those packages declare TypeScript 7 support and `npm ci` succeeds without it.
+
+## Development commands
+
+Run these from the repository root after `npm install` and `docker compose up -d` (for anything that needs Postgres).
+
+| Command | Purpose |
+|---------|---------|
+| `npm run lint` | Typecheck only (`tsc --noEmit`). This is the primary static check; ESLint uses `eslint-config-next` separately if you run `npx eslint`. |
+| `npm run build` | Production Next.js build (webpack). |
+| `npm run dev` | Dev server with `dd-trace` preloaded. |
+| `npm run db-prep` | Push schema, seed, regenerate Prisma client. |
+| `npm test` | All Jest suites under `src/__tests__`. |
+| `npm run test:integration` | Integration tests only (requires DB). |
+| `npm run test:ci` | CI parity: coverage, `--ci`, open-handle detection. |
+| `npm run test:coverage` | Jest with coverage report. |
+| `npm run e2e` | Cypress interactive UI. |
+| `npm run e2e:headless` | Cypress headless (starts dev server). |
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, starts `db` and `quotes_api` via Compose, `npm run db-prep`, then `npm run test:ci`. When `DD_API_KEY` is set, the Datadog Test Visibility action instruments the Jest run for CI Test Optimization.
+
+### Upgrading TypeScript (checklist for humans and agents)
+
+**Goal:** Decide whether bumping `typescript` in `package.json` is safe before merging.
+
+1. **Read the current pin** in `package.json` and compare to `npm view typescript version` (stable) or an RC if you intentionally test pre-releases.
+1. **Inspect peer dependencies** that interact with TypeScript:
+   - `@typescript-eslint/parser` (declared range in its package metadata; may still lag TypeScript majors).
+   - `ts-jest` (listed in devDependencies; Jest in this repo transpiles with **babel-jest**, but the peer warning still affects `npm ci`).
+   - Framework peers: `@prisma/client`, `@trpc/*`, `next`, `eslint-config-next`.
+1. **Try the upgrade locally:** bump `typescript`, run `npm install`, then run the verification steps below.
+1. **Keep or drop `.npmrc` `legacy-peer-deps`:** if `npm ci` fails with `ERESOLVE` on TypeScript peers, the flag is still required even when `tsc` and tests pass.
+1. **Prisma + Jest:** integration tests use the Prisma 7 query compiler. The generator must keep `moduleFormat = "cjs"` in `prisma/schema.prisma` unless you migrate Jest to a setup that loads Prisma’s ESM runtime.
+1. **Verification order (minimum bar for a TypeScript-only bump):**
+   - `npm run lint`
+   - `docker compose up -d --wait db quotes_api` then `npm run db-prep`
+   - `npm run test:ci`
+   - `npm run build`
+1. **Optional but recommended before release:** `npm run e2e:headless` with Datadog env vars if you care about RUM/Cypress CI plugins.
+
+A TypeScript upgrade is **safe to merge** when the steps above pass on CI and you document any continued need for `legacy-peer-deps` in this README or `.npmrc`.
+
+For broader dependency sweeps, prefer patch/minor updates within the same major unless you have a migration guide (for example `dd-trace` 5→6, Prisma 7→8, Zod 3→4). Run the same verification stack after lockfile changes.
+
 ## How do I run TechStories?
 
 TechStories is designed to be run directly on the host machine, as it was primarily built to demonstrate Datadog CI Test Optimization, but its other services can be run in containers using Docker Compose.
@@ -80,7 +141,6 @@ Use the following steps to run TechStories:
 1. Install the dependencies for the Next.js application:
 
   ```bash
-  cd techstories-demo-app
   npm install
   ```
 
@@ -252,39 +312,24 @@ Visit `https://localhost` (accept the self-signed certificate warning).
 
 ### How do I run the tests?
 
-TechStories uses [Cypress](https://www.cypress.io/) for end-to-end testing and [Jest](https://jestjs.io/) for unit testing.
+TechStories uses [Jest](https://jestjs.io/) for unit and integration tests and [Cypress](https://www.cypress.io/) for end-to-end tests. See [Development commands](#development-commands) for the full command list.
 
-#### End-to-end tests
+**Local quick path**
 
-To run the end-to-end tests, use the following command:
+1. `docker compose up -d --wait db quotes_api`
+1. `npm run db-prep`
+1. `npm run test:ci` (same entry point as GitHub Actions)
 
-```bash
-npm run e2e
-# or
-npm run e2e:headless # Run in headless mode
-```
-
-To run the tests for Datadog CI Test Optimization, use the following command:
+**End-to-end**
 
 ```bash
-npm run dd-e2e
+npm run e2e          # Cypress UI
+npm run e2e:headless # Headless; requires dev server (script starts it)
 ```
 
-#### Unit tests
+Cypress loads `dd-trace/ci/cypress` in `cypress.config.ts` and `cypress/support/e2e.ts` for Test Visibility when Datadog CI env vars are present.
 
-To run the unit tests, use the following command:
-
-```bash
-npm run test
-```
-
-To run the tests for Datadog CI Test Optimization, use the following command:
-
-```bash
-npm run dd-test
-```
-
-#### Broken/Flaky Tests for Training
+**Broken/Flaky tests for training**
 
 The `broken-tests/` directory contains intentionally broken or flaky tests designed for Datadog CI Test Optimization demonstrations. These tests are separated from the main test suite to prevent CI/CD failures.
 
