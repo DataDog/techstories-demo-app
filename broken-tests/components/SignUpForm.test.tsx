@@ -1,4 +1,5 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render } from "@testing-library/react";
+import { screen, fireEvent, waitFor } from "@testing-library/dom";
 import { SignUp } from "../../pages/auth/signup";
 import { api } from "../../utils/api";
 import { signIn, SessionProvider } from "next-auth/react";
