@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare LICENSE-3rdparty.csv files by third-party component name."""
+"""Compare LICENSE-3rdparty.csv files by (Component, License) pairs."""
 
 from __future__ import annotations
 
@@ -12,21 +12,21 @@ IGNORE_COMPONENTS = frozenset(
     {
         "github.com/DataDog/techstories-demo-app",
         "techstories_ci_testvisibility_workshop",
-        "string-width-cjs",
-        "strip-ansi-cjs",
-        "wrap-ansi-cjs",
     }
 )
 
 
-def component_set(path: Path) -> set[str]:
+def component_license_set(path: Path) -> set[tuple[str, str]]:
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
-        return {
-            row.get("Component", "").strip()
-            for row in reader
-            if row.get("Component", "").strip() not in IGNORE_COMPONENTS
-        }
+        pairs: set[tuple[str, str]] = set()
+        for row in reader:
+            component = row.get("Component", "").strip()
+            if not component or component in IGNORE_COMPONENTS:
+                continue
+            license_name = row.get("License", "").strip()
+            pairs.add((component, license_name))
+        return pairs
 
 
 def main() -> int:
@@ -37,8 +37,8 @@ def main() -> int:
         )
         return 1
 
-    left = component_set(Path(sys.argv[1]))
-    right = component_set(Path(sys.argv[2]))
+    left = component_license_set(Path(sys.argv[1]))
+    right = component_license_set(Path(sys.argv[2]))
     if left == right:
         return 0
 
@@ -46,14 +46,14 @@ def main() -> int:
     only_right = sorted(right - left)
     if only_left:
         print("Only in committed file:", file=sys.stderr)
-        for name in only_left[:30]:
-            print(name, file=sys.stderr)
+        for component, license_name in only_left[:30]:
+            print(f"{component} ({license_name})", file=sys.stderr)
         if len(only_left) > 30:
             print(f"... and {len(only_left) - 30} more", file=sys.stderr)
     if only_right:
         print("Only in generated file:", file=sys.stderr)
-        for name in only_right[:30]:
-            print(name, file=sys.stderr)
+        for component, license_name in only_right[:30]:
+            print(f"{component} ({license_name})", file=sys.stderr)
         if len(only_right) > 30:
             print(f"... and {len(only_right) - 30} more", file=sys.stderr)
     return 1

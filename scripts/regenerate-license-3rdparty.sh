@@ -46,8 +46,6 @@ with open(mirror_file, "w", encoding="utf-8") as handle:
     json.dump(payload, handle)
 PY
   mirror_args=(--use-mirrors "${mirror_file}")
-elif [[ -f "${ROOT}/.github/ddla-mirrors.json" ]] && [[ "${USE_DDLA_MIRRORS:-}" == "1" ]]; then
-  mirror_args=(--use-mirrors "${ROOT}/.github/ddla-mirrors.json")
 fi
 
 "${VENV}/bin/dd-license-attribution" generate-sbom \
