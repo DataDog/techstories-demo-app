@@ -1,30 +1,54 @@
 import { useEffect, useState } from "react";
 
+async function fetchQuoteText(): Promise<string> {
+  const quotesBase =
+    process.env.NEXT_PUBLIC_QUOTES_API_URL ?? "http://localhost:3001";
+  const url = `${quotesBase.replace(/\/$/, "")}/quote`;
+  const response = await fetch(url);
+  const data = (await response.json()) as { quote: string };
+  return data.quote;
+}
+
 export const QuoteBar = () => {
   const [quote, setQuote] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    getQuote();
-  }, []);
 
   const getQuote = async () => {
     setLoading(true);
     setError(null);
     try {
-      const quotesBase =
-        process.env.NEXT_PUBLIC_QUOTES_API_URL ?? "http://localhost:3001";
-      const URL = `${quotesBase.replace(/\/$/, "")}/quote`;
-      const response = await fetch(URL);
-      const data = await response.json();
-      setQuote(data.quote);
-    } catch (error) {
+      setQuote(await fetchQuoteText());
+    } catch {
       setError("Failed to fetch quote");
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    fetchQuoteText()
+      .then((nextQuote) => {
+        if (active) {
+          setQuote(nextQuote);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setError("Failed to fetch quote");
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <div className="w-full bg-neutral-300">

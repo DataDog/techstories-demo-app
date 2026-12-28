@@ -9,11 +9,12 @@
     "build": "next build --webpack",
     "dev": "NODE_OPTIONS='--require dd-trace/init' next dev --webpack",
     "postinstall": "prisma generate",
-    "lint": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
     "start": "NODE_OPTIONS='--require dd-trace/init' next start",
     "db-create": "prisma db push",
     "db-seed": "NODE_ENV=development prisma db seed",
-    "db-prep": "npm run db-create && npm run db-seed && npm run postinstall",
+    "db-prep": "npm run postinstall && npm run db-create && npm run db-seed",
     "test": "NODE_OPTIONS=\"--max-old-space-size=12288 ${NODE_OPTIONS:-}\" jest",
     "test:watch": "jest --watch",
     "test:ci": "NODE_OPTIONS=\"--max-old-space-size=12288 ${NODE_OPTIONS:-}\" jest --ci --detectOpenHandles --coverage --collectCoverageFrom=src/**/*.{ts,tsx}",
@@ -82,7 +83,7 @@
     "tailwindcss": "4.3.5",
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
-    "typescript": "7.0.2"
+    "typescript": "6.0.3"
   },
   "ct3aMetadata": {
     "initVersion": "7.12.0"

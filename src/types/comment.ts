@@ -1,4 +1,4 @@
-import type { User, Comment } from "~/generated/prisma/client";
+import type { Comment } from "~/generated/prisma/client";
 import type { PublicUser } from "~/types/post";
 
 export type CommentWithAuthor = Comment & {

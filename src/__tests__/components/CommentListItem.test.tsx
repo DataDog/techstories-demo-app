@@ -14,7 +14,12 @@ jest.mock("next-auth/react", () => ({
 jest.mock("~/hooks/useCommentVote");
 
 jest.mock("remark-gfm", () => jest.fn());
-jest.mock("react-markdown", () => ({ children }) => <div>{children}</div>);
+jest.mock("react-markdown", () => {
+  const MockReactMarkdown = ({ children }: { children?: React.ReactNode }) => (
+    <div>{children}</div>
+  );
+  return MockReactMarkdown;
+});
 
 afterEach(() => {
   jest.clearAllMocks();

@@ -5,9 +5,10 @@ export const usePostVote = (postId: string, slug?: string) => {
   const { data: sessionData } = useSession();
   const canVote = !!sessionData;
 
-  const { data: hasVoted } = sessionData
-    ? api.post.hasVoted.useQuery({ postId })
-    : { data: 0 };
+  const { data: hasVoted = 0 } = api.post.hasVoted.useQuery(
+    { postId },
+    { enabled: Boolean(sessionData) },
+  );
 
   const utils = api.useUtils();
 
@@ -15,14 +16,18 @@ export const usePostVote = (postId: string, slug?: string) => {
     async onSuccess() {
       await utils.post.getPosts.invalidate();
       await utils.post.hasVoted.invalidate({ postId });
-      slug && (await utils.post.getPostBySlug.invalidate({ slug }));
+      if (slug) {
+        await utils.post.getPostBySlug.invalidate({ slug });
+      }
     },
   });
   const removeVote = api.post.removeVote.useMutation({
     async onSuccess() {
       await utils.post.getPosts.invalidate();
       await utils.post.hasVoted.invalidate({ postId });
-      slug && (await utils.post.getPostBySlug.invalidate({ slug }));
+      if (slug) {
+        await utils.post.getPostBySlug.invalidate({ slug });
+      }
     },
   });
 
