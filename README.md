@@ -72,7 +72,7 @@ Use `package.json`, `package-lock.json`, and `.nvmrc` as the source of truth. Th
 | Component | Version / constraint | Where defined |
 |-----------|----------------------|---------------|
 | Node.js | 26+ (`engines`) | `.nvmrc`, `package.json#engines` |
-| TypeScript | Pinned (e.g. `7.0.2`) | `package.json` devDependencies |
+| TypeScript | Pinned (e.g. `6.0.3`) | `package.json` devDependencies |
 | Next.js | Pinned (e.g. `16.5.x`) | `package.json` |
 | React | Pinned (e.g. `19.3.x`) | `package.json` |
 | Prisma ORM | 7.x + driver adapter | `package.json`, `prisma/schema.prisma` (`moduleFormat = "cjs"` for Jest) |
@@ -82,18 +82,17 @@ Use `package.json`, `package-lock.json`, and `.nvmrc` as the source of truth. Th
 | Datadog RUM / Logs | `@datadog/browser-*` 7.x | `src/pages/_app.tsx` |
 | Jest / Cypress | 30.x / 15.x | `package.json` |
 
-npm install uses `.npmrc` with `legacy-peer-deps=true` because TypeScript 7 is ahead of published peer ranges for `@typescript-eslint/*` and `ts-jest`. Do not remove that flag until those packages declare TypeScript 7 support and `npm ci` succeeds without it.
-
 ## Development commands
 
-Run these from the repository root after `npm install` and `docker compose up -d` (for anything that needs Postgres).
+Run these from the repository root after `npm ci` and `docker compose up -d` (for anything that needs Postgres).
 
 | Command | Purpose |
 |---------|---------|
-| `npm run lint` | Typecheck only (`tsc --noEmit`). This is the primary static check; ESLint uses `eslint-config-next` separately if you run `npx eslint`. |
+| `npm run typecheck` | TypeScript static typecheck (`tsc --noEmit`). |
+| `npm run lint` | ESLint 10 flat config (`eslint .`) with `eslint-config-next`. |
 | `npm run build` | Production Next.js build (webpack). |
 | `npm run dev` | Dev server with `dd-trace` preloaded. |
-| `npm run db-prep` | Push schema, seed, regenerate Prisma client. |
+| `npm run db-prep` | Generate Prisma client, push schema, and seed the database. |
 | `npm test` | All Jest suites under `src/__tests__`. |
 | `npm run test:components` | Component tests only (`src/__tests__/components`). |
 | `npm run test:integration` | Integration tests only (requires DB). |
@@ -102,7 +101,7 @@ Run these from the repository root after `npm install` and `docker compose up -d
 | `npm run e2e` | Cypress interactive UI. |
 | `npm run e2e:headless` | Cypress headless (starts dev server). |
 
-GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, starts `db` and `quotes_api` via Compose, `npm run db-prep`, then `npm run test:ci`. When `DD_API_KEY` is set, the Datadog Test Visibility action instruments the Jest run for CI Test Optimization.
+GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`, starts `db` and `quotes_api` via Compose, runs `npm run db-prep`, and executes `npm run test:ci`. When `DD_API_KEY` is set, the Datadog Test Visibility action instruments the Jest run for CI Test Optimization.
 
 ### Upgrading TypeScript (checklist for humans and agents)
 
@@ -114,16 +113,17 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, starts `db` and `quot
    - `ts-jest` (listed in devDependencies; Jest in this repo transpiles with **babel-jest**, but the peer warning still affects `npm ci`).
    - Framework peers: `@prisma/client`, `@trpc/*`, `next`, `eslint-config-next`.
 1. **Try the upgrade locally:** bump `typescript`, run `npm install`, then run the verification steps below.
-1. **Keep or drop `.npmrc` `legacy-peer-deps`:** if `npm ci` fails with `ERESOLVE` on TypeScript peers, the flag is still required even when `tsc` and tests pass.
+1. **Avoid `legacy-peer-deps`:** wait until `@typescript-eslint/*`, `eslint-config-next`, and `ts-jest` declare support so `npm ci` resolves cleanly without peer overrides.
 1. **Prisma + Jest:** integration tests use the Prisma 7 query compiler. The generator must keep `moduleFormat = "cjs"` in `prisma/schema.prisma` unless you migrate Jest to a setup that loads Prisma’s ESM runtime.
 1. **Verification order (minimum bar for a TypeScript-only bump):**
+   - `npm run typecheck`
    - `npm run lint`
    - `docker compose up -d --wait db quotes_api` then `npm run db-prep`
    - `npm run test:ci`
    - `npm run build`
 1. **Optional but recommended before release:** `npm run e2e:headless` with Datadog env vars if you care about RUM/Cypress CI plugins.
 
-A TypeScript upgrade is **safe to merge** when the steps above pass on CI and you document any continued need for `legacy-peer-deps` in this README or `.npmrc`.
+A TypeScript upgrade is **safe to merge** when the steps above pass on CI and `npm ci` resolves cleanly.
 
 For broader dependency sweeps, prefer patch/minor updates within the same major unless you have a migration guide (for example `dd-trace` 5→6, Prisma 7→8, Zod 3→4). Run the same verification stack after lockfile changes.
 
@@ -444,6 +444,7 @@ The TechStories repository is organized as follows:
 
 - `src` - Contains the source code for the Next.js application.
   - `__tests__` - Contains the tests for the application.
+  - `app` - Contains the Auth.js v5 App Router route handler (`api/auth/[...nextauth]/route.ts`).
   - `components` - Contains the React components for the application's UI and functionality.
   - `hooks` - Contains the logic for some of the functionality utilized by the components.
   - `layouts` - Contains the React components for the application's layouts.

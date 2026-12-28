@@ -23,14 +23,16 @@ After dependency changes, refresh `LICENSE-3rdparty.csv`:
 
 1. Authenticate GitHub (`gh auth login` or export `GITHUB_TOKEN`).
 
-1. Run:
+1. Install Node dependencies and run:
 
    ```bash
-   ./scripts/regenerate-license-3rdparty.sh
+   npm ci
+   npm ci --prefix services/quotes_api
+   USE_WORKSPACE_MIRROR=1 ./scripts/regenerate-license-3rdparty.sh
    ```
 
-The script calls [`dd-license-attribution`](https://github.com/DataDog/dd-license-attribution), then normalizes output to the OSPO CSV layout. Regeneration scans `https://github.com/DataDog/techstories-demo-app` on the default branch; merge dependency PRs to `main` before regenerating, or set `USE_DDLA_MIRRORS=1` when `.github/ddla-mirrors.json` maps `main` to your feature branch.
+The script calls [`dd-license-attribution`](https://github.com/DataDog/dd-license-attribution) against your local workspace mirror, then normalizes output to the OSPO CSV layout.
 
-Pull requests that change `package-lock.json` run [`.github/workflows/license-3rdparty.yml`](.github/workflows/license-3rdparty.yml). The job runs `npm ci`, generates the SBOM with `dd-license-attribution` against the checked-out tree, normalizes it to the OSPO CSV layout, and fails if the set of dependency components drifts from the committed `LICENSE-3rdparty.csv` (license text and copyright may differ by runner). Regenerate locally with `USE_WORKSPACE_MIRROR=1 ./scripts/regenerate-license-3rdparty.sh` after `npm ci` (and `npm ci --prefix services/quotes_api`).
+Pull requests that change lockfiles or license scripts run [`.github/workflows/license-3rdparty.yml`](.github/workflows/license-3rdparty.yml). The job runs `npm ci`, generates the SBOM with `dd-license-attribution` against the checked-out tree, normalizes it to the OSPO CSV layout, and fails if the set of `(Component, License)` pairs drifts from the committed `LICENSE-3rdparty.csv`.
 
 Optional: run the **repo-compliance** plugin (`oss-readiness . --dry-run --yes`) in Claude Code before requesting OSPO review in [#opensource](https://dd.enterprise.slack.com/archives/C5SQHB3LZ).

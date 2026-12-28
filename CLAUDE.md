@@ -24,9 +24,15 @@ npm run start                                   # Start production server on hos
 
 ### Database Setup
 ```bash
-npm run db-prep           # Complete database setup (create + seed + generate)
+npm run db-prep           # Complete database setup (generate + create + seed)
 npm run db-create         # Push schema to database
 npm run db-seed           # Seed database with initial data
+```
+
+### Static Checks
+```bash
+npm run typecheck         # TypeScript typecheck (tsc --noEmit)
+npm run lint              # ESLint 10 (eslint-config-next)
 ```
 
 ### Testing
@@ -92,7 +98,9 @@ The `broken-tests/` directory contains intentionally flaky tests for Datadog CI 
 - `src/server/api/` - tRPC routers and API logic
 - `src/server/auth.ts` - Auth.js v5 configuration (credentials provider)
 - `src/server/auth.config.ts` - Edge-safe auth config for middleware
-- `src/pages/api/` - Next.js API routes and tRPC/auth handlers
+- `src/server/prisma-adapter.ts` - Shared `@prisma/adapter-pg` factory with schema option
+- `src/app/api/auth/` - Auth.js v5 App Router route handler (`/api/auth/*`)
+- `src/pages/api/` - Next.js API routes and tRPC handler
 - `src/components/` - React components with auth forms and UI elements
 - `prisma/` - Database schema, migrations, and seed scripts
 - `services/` - Microservice for inspirational quotes (Node.js/Express)
@@ -100,7 +108,8 @@ The `broken-tests/` directory contains intentionally flaky tests for Datadog CI 
 ### Key Patterns
 
 #### Authentication Flow
-- Auth.js v5 handles session management with JWT strategy
+- Auth.js v5 handles session management with JWT strategy via `src/app/api/auth/[...nextauth]/route.ts`
+- `AUTH_SECRET` takes precedence over `NEXTAUTH_SECRET` consistently across `src/env.mjs`, `src/server/auth.config.ts`, and `src/server/auth.ts`
 - Credentials provider validates against database users
 - Protected routes use middleware with `authorized` callback (`src/middleware.ts`)
 - tRPC context uses `auth()` from `~/server/auth`
@@ -138,10 +147,11 @@ Hybrid model: compose runs supporting services only; run `npm run dev` on the ho
 
 Required variables (see `.env.example`):
 - `DATABASE_URL` - PostgreSQL connection string
-- `NEXTAUTH_SECRET` - Auth encryption key
+- `AUTH_SECRET` / `NEXTAUTH_SECRET` - Auth encryption key (`AUTH_SECRET` takes precedence when both are set)
 - `NEXTAUTH_URL` - Application URL (must be HTTPS public URL in Instruqt SSL labs)
 - `ENABLE_SSL` - Enables TLS on `service-proxy` (default `false`)
 - `DD_API_KEY` - Datadog API key (for monitoring)
+- `NEXT_PUBLIC_DD_CLIENT_TOKEN` and `NEXT_PUBLIC_DD_RUM_APPLICATION_ID` (or legacy `NEXT_PUBLIC_DD_APPLICATION_ID`) - Optional Datadog browser Logs/RUM tokens (initialization is skipped when unset)
 
 ## Common Development Workflows
 
