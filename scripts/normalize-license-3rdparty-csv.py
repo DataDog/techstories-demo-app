@@ -40,22 +40,35 @@ def flatten_field(value: str) -> str:
     return value
 
 
-def normalize(in_path: Path, out_path: Path) -> None:
-    with in_path.open(newline="", encoding="utf-8") as handle:
-        reader = csv.DictReader(handle)
-        rows = []
-        for row in reader:
-            key_map = {k.lower(): v for k, v in row.items()}
-            component = key_map.get("component", "") or key_map.get("Component", "")
-            origin = key_map.get("origin", "") or key_map.get("Origin", "")
-            rows.append(
-                {
-                    "Component": component,
-                    "Origin": canonical_origin(component, origin),
-                    "License": flatten_field(key_map.get("license", "")),
-                    "Copyright": flatten_field(key_map.get("copyright", "")),
-                }
-            )
+def normalize(in_paths: list[Path], out_path: Path) -> None:
+    seen: set[tuple[str, str, str, str]] = set()
+    rows = []
+    for in_path in in_paths:
+        with in_path.open(newline="", encoding="utf-8") as handle:
+            reader = csv.DictReader(handle)
+            for row in reader:
+                key_map = {k.lower(): v for k, v in row.items()}
+                component = (
+                    key_map.get("component", "") or key_map.get("Component", "")
+                ).strip()
+                origin = canonical_origin(
+                    component,
+                    key_map.get("origin", "") or key_map.get("Origin", ""),
+                )
+                license_name = flatten_field(key_map.get("license", ""))
+                copyright_text = flatten_field(key_map.get("copyright", ""))
+                dedup_key = (component, origin, license_name, copyright_text)
+                if not component or dedup_key in seen:
+                    continue
+                seen.add(dedup_key)
+                rows.append(
+                    {
+                        "Component": component,
+                        "Origin": origin,
+                        "License": license_name,
+                        "Copyright": copyright_text,
+                    }
+                )
 
     rows.sort(
         key=lambda row: (
@@ -77,13 +90,15 @@ def normalize(in_path: Path, out_path: Path) -> None:
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
+    if len(sys.argv) < 3:
         print(
-            "Usage: normalize-license-3rdparty-csv.py <input.csv> <output.csv>",
+            "Usage: normalize-license-3rdparty-csv.py <input.csv> [input2.csv ...] <output.csv>",
             file=sys.stderr,
         )
         return 1
-    normalize(Path(sys.argv[1]), Path(sys.argv[2]))
+    in_paths = [Path(arg) for arg in sys.argv[1:-1]]
+    out_path = Path(sys.argv[-1])
+    normalize(in_paths, out_path)
     return 0
 
 

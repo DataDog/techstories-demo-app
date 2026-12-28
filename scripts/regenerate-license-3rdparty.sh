@@ -60,19 +60,30 @@ PY
   mirror_args=(--use-mirrors "${mirror_file}")
 fi
 
+mkdir -p "$output_dir/root" "$output_dir/quotes_api"
+
 "${VENV}/bin/dd-license-attribution" generate-sbom \
   --format csv \
-  --output-dir "$output_dir" \
+  --output-dir "$output_dir/root" \
   "${mirror_args[@]}" \
   --no-gopkg-strategy \
   --no-scancode-strategy \
   "${repo_url}"
 
-raw="$(find "$output_dir" -name '*.csv' | head -1)"
-if [[ -z "$raw" ]]; then
-  echo "No CSV produced by dd-license-attribution" >&2
+"${VENV}/bin/dd-license-attribution" generate-sbom \
+  --format csv \
+  --output-dir "$output_dir/quotes_api" \
+  "${mirror_args[@]}" \
+  --no-gopkg-strategy \
+  --no-scancode-strategy \
+  "${repo_url}/tree/main/services/quotes_api"
+
+root_raw="$(find "$output_dir/root" -name '*.csv' | head -1)"
+quotes_raw="$(find "$output_dir/quotes_api" -name '*.csv' | head -1)"
+if [[ -z "$root_raw" || -z "$quotes_raw" ]]; then
+  echo "dd-license-attribution did not produce CSV reports for both root and services/quotes_api" >&2
   exit 1
 fi
 
-python3 "${ROOT}/scripts/normalize-license-3rdparty-csv.py" "$raw" "${ROOT}/LICENSE-3rdparty.csv"
+python3 "${ROOT}/scripts/normalize-license-3rdparty-csv.py" "$root_raw" "$quotes_raw" "${ROOT}/LICENSE-3rdparty.csv"
 echo "Wrote ${ROOT}/LICENSE-3rdparty.csv ($(wc -l < "${ROOT}/LICENSE-3rdparty.csv") lines)"

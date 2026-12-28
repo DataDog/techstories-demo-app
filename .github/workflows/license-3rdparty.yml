@@ -77,28 +77,41 @@ jobs:
           PY
 
           sbom_dir=$(mktemp -d)
+          mkdir -p "${sbom_dir}/root" "${sbom_dir}/quotes_api"
+
           dd-license-attribution generate-sbom \
             --format csv \
-            --output-dir "${sbom_dir}" \
+            --output-dir "${sbom_dir}/root" \
             --no-gopkg-strategy \
             --no-scancode-strategy \
             --use-mirrors "${MIRROR_FILE}" \
             "${REPO_URL}"
 
-          raw="$(find "${sbom_dir}" -name '*.csv' | head -1)"
-          if [[ -z "${raw}" ]]; then
-            echo "::error::dd-license-attribution did not produce a CSV report."
+          dd-license-attribution generate-sbom \
+            --format csv \
+            --output-dir "${sbom_dir}/quotes_api" \
+            --no-gopkg-strategy \
+            --no-scancode-strategy \
+            --use-mirrors "${MIRROR_FILE}" \
+            "${REPO_URL}/tree/main/services/quotes_api"
+
+          root_raw="$(find "${sbom_dir}/root" -name '*.csv' | head -1)"
+          quotes_raw="$(find "${sbom_dir}/quotes_api" -name '*.csv' | head -1)"
+          if [[ -z "${root_raw}" || -z "${quotes_raw}" ]]; then
+            echo "::error::dd-license-attribution did not produce CSV reports for both root and services/quotes_api."
             exit 1
           fi
 
-          line_count="$(wc -l < "${raw}" | tr -d ' ')"
-          if [[ "${line_count}" -lt 100 ]]; then
-            echo "::error::SBOM too small (${line_count} lines). Run npm ci locally and ./scripts/regenerate-license-3rdparty.sh with USE_WORKSPACE_MIRROR=1."
+          root_lines="$(wc -l < "${root_raw}" | tr -d ' ')"
+          quotes_lines="$(wc -l < "${quotes_raw}" | tr -d ' ')"
+          if [[ "${root_lines}" -lt 100 || "${quotes_lines}" -lt 20 ]]; then
+            echo "::error::SBOM too small (root: ${root_lines}, quotes_api: ${quotes_lines}). Run npm ci locally and ./scripts/regenerate-license-3rdparty.sh with USE_WORKSPACE_MIRROR=1."
             exit 1
           fi
 
           python3 scripts/normalize-license-3rdparty-csv.py \
-            "${raw}" \
+            "${root_raw}" \
+            "${quotes_raw}" \
             /tmp/LICENSE-3rdparty.generated.csv
 
           if ! python3 scripts/compare-license-3rdparty-csv.py \

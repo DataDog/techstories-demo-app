@@ -138,11 +138,13 @@ Component,Origin,License,Copyright
 @webassemblyjs/wast-printer,@webassemblyjs/wast-printer,MIT,Sven Sauleau
 @xtuc/ieee754,@xtuc/ieee754,BSD-3-Clause,Feross Aboukhadijeh
 @xtuc/long,@xtuc/long,Apache-2.0,Daniel Wirtz
+accepts,accepts,MIT,jshttp
 acorn,acorn,MIT,acornjs
 ajv,ajv,MIT,Evgeny Poberezkin
 ajv-formats,ajv-formats,MIT,Evgeny Poberezkin
 ajv-keywords,ajv-keywords,MIT,Evgeny Poberezkin
 argparse,argparse,Python-2.0,nodeca
+array-flatten,array-flatten,MIT,Blake Embrey
 aws-ssl-profiles,aws-ssl-profiles,MIT,https://github.com/wellwelwel
 babel-loader,babel-loader,MIT,Luis Couto <hello@luiscouto.pt>
 babel-plugin-transform-remove-imports,babel-plugin-transform-remove-imports,MIT,Kenny Wong
@@ -151,10 +153,14 @@ baseline-browser-mapping,baseline-browser-mapping,Apache-2.0,web-platform-dx
 bcp-47-match,bcp-47-match,MIT,Titus Wormer
 bcrypt,bcrypt,MIT,Nick Campbell
 better-result,better-result,MIT,Dillon Mulroy
+body-parser,body-parser,MIT,expressjs
 boolbase,boolbase,ISC,Felix Boehm
 browserslist,browserslist,MIT,Andrey Sitnik
 buffer-from,buffer-from,MIT,LinusU
+bytes,bytes,MIT,TJ Holowaychuk
 c12,c12,MIT,unjs
+call-bind-apply-helpers,call-bind-apply-helpers,MIT,Jordan Harband
+call-bound,call-bound,MIT,Jordan Harband
 caniuse-lite,caniuse-lite,CC-BY-4.0,Ben Briggs
 ccount,ccount,MIT,Titus Wormer
 character-entities,character-entities,MIT,Titus Wormer
@@ -170,8 +176,13 @@ comma-separated-tokens,comma-separated-tokens,MIT,Titus Wormer
 commander,commander,MIT,TJ Holowaychuk
 common-path-prefix,common-path-prefix,ISC,Mark Wubben
 confbox,confbox,MIT,unjs
+content-disposition,content-disposition,MIT,Douglas Christopher Wilson
+content-type,content-type,MIT,Douglas Christopher Wilson
 convert-source-map,convert-source-map,MIT,Thorsten Lorenz
+cookie,cookie,MIT,Roman Shtylman
+cookie-signature,cookie-signature,MIT,TJ Holowaychuk
 copy-anything,copy-anything,MIT,Luca Ban - Mesqueeb
+cors,cors,MIT,Troy Goode
 cross-spawn,cross-spawn,MIT,André Cruz
 css-selector-parser,css-selector-parser,MIT,Marat Dulin
 csstype,csstype,MIT,Fredrik Nicol
@@ -189,28 +200,40 @@ d3-time-format,d3-time-format,ISC,Mike Bostock
 dc-polyfill,dc-polyfill,MIT,Thomas Hunter II
 dd-trace,dd-trace,(Apache-2.0 OR BSD-3-Clause),Datadog Inc.
 debug,debug,MIT,Josh Junon
+debug,debug,MIT,TJ Holowaychuk
 decode-named-character-reference,decode-named-character-reference,MIT,Titus Wormer
 deepmerge-ts,deepmerge-ts,BSD-3-Clause,Rebecca Stevens
 defu,defu,MIT,unjs
 delaunator,delaunator,ISC,Vladimir Agafonkin
+depd,depd,MIT,Douglas Christopher Wilson
 dequal,dequal,MIT,Luke Edwards
 destr,destr,MIT,unjs
+destroy,destroy,MIT,Jonathan Ong
 detect-libc,detect-libc,Apache-2.0,Lovell Fuller
 devlop,devlop,MIT,Titus Wormer
 direction,direction,MIT,Titus Wormer
 dotenv,dotenv,BSD-2-Clause,motdotla
+dunder-proto,dunder-proto,MIT,Jordan Harband
+ee-first,ee-first,MIT,Jonathan Ong
 effect,effect,MIT,Effect-TS
 electron-to-chromium,electron-to-chromium,ISC,Kilian Valkhof
 elkjs,elkjs,EPL-2.0,Ulf Rüegg
 empathic,empathic,MIT,Luke Edwards
+encodeurl,encodeurl,MIT,pillarjs
 enhanced-resolve,enhanced-resolve,MIT,Tobias Koppers @sokra
 entities,entities,BSD-2-Clause,Felix Boehm
 env-paths,env-paths,MIT,Sindre Sorhus
+es-define-property,es-define-property,MIT,Jordan Harband
+es-errors,es-errors,MIT,Jordan Harband
 es-module-lexer,es-module-lexer,MIT,Guy Bedford
+es-object-atoms,es-object-atoms,MIT,Jordan Harband
 escalade,escalade,MIT,Luke Edwards
+escape-html,escape-html,MIT,component
 escape-string-regexp,escape-string-regexp,MIT,Sindre Sorhus
 estree-util-is-identifier-name,estree-util-is-identifier-name,MIT,Titus Wormer
+etag,etag,MIT,jshttp
 events,events,MIT,Irakli Gozalishvili
+express,express,MIT,TJ Holowaychuk
 exsolve,unjs/exsolve,MIT,
 extend,extend,MIT,Stefan Thomas
 fast-check,fast-check,MIT,Nicolas DUBIEN
@@ -218,19 +241,28 @@ fast-decode-uri-component,fast-decode-uri-component,MIT,Tomas Della Vedova - @de
 fast-deep-equal,fast-deep-equal,MIT,Evgeny Poberezkin
 fast-querystring,fast-querystring,MIT,Yagiz Nizipli
 fast-uri,fast-uri,BSD-3-Clause,Vincent Le Goff
+finalhandler,finalhandler,MIT,Douglas Christopher Wilson
 find-cache-dir,find-cache-dir,MIT,Sindre Sorhus
 find-my-way,find-my-way,MIT,Tomas Della Vedova - @delvedor
 find-up,find-up,MIT,Sindre Sorhus
 foreground-child,foreground-child,ISC,Isaac Z. Schlueter
+forwarded,forwarded,MIT,jshttp
+fresh,fresh,MIT,TJ Holowaychuk
+function-bind,function-bind,MIT,Raynos
 generate-function,generate-function,MIT,Mathias Buus
 gensync,gensync,MIT,Logan Smyth
+get-intrinsic,get-intrinsic,MIT,Jordan Harband
 get-port-please,get-port-please,MIT,unjs
+get-proto,get-proto,MIT,Jordan Harband
 giget,giget,MIT,unjs
 github-slugger,github-slugger,ISC,Dan Flettre
+gopd,gopd,MIT,Jordan Harband
 graceful-fs,graceful-fs,ISC,isaacs
 grammex,grammex,MIT,fabiospampinato
 graphmatch,graphmatch,MIT,fabiospampinato
 has-flag,has-flag,MIT,Sindre Sorhus
+has-symbols,has-symbols,MIT,Jordan Harband
+hasown,hasown,MIT,Jordan Harband
 hast-util-from-html,hast-util-from-html,MIT,Titus Wormer
 hast-util-from-parse5,hast-util-from-parse5,MIT,Titus Wormer
 hast-util-has-property,hast-util-has-property,MIT,Titus Wormer
@@ -247,10 +279,13 @@ hast-util-whitespace,hast-util-whitespace,MIT,Titus Wormer
 hastscript,hastscript,MIT,Titus Wormer
 html-url-attributes,html-url-attributes,MIT,Titus Wormer
 html-void-elements,html-void-elements,MIT,Titus Wormer
+http-errors,http-errors,MIT,Jonathan Ong
 iconv-lite,iconv-lite,MIT,Alexander Shtuchkin
 import-in-the-middle,import-in-the-middle,Apache-2.0,Bryan English
+inherits,inherits,ISC,isaacs
 inline-style-parser,inline-style-parser,MIT,remarkablemark
 internmap,internmap,ISC,Mike Bostock
+ipaddr.js,ipaddr.js,MIT,whitequark
 is-alphabetical,is-alphabetical,MIT,Titus Wormer
 is-alphanumerical,is-alphanumerical,MIT,Titus Wormer
 is-decimal,is-decimal,MIT,Titus Wormer
@@ -273,6 +308,7 @@ longest-streak,longest-streak,MIT,Titus Wormer
 lru-cache,lru-cache,ISC,Isaac Z. Schlueter
 lru.min,lru.min,MIT,https://github.com/wellwelwel
 markdown-table,markdown-table,MIT,Titus Wormer
+math-intrinsics,math-intrinsics,MIT,Jordan Harband
 mdast-util-find-and-replace,mdast-util-find-and-replace,MIT,Titus Wormer
 mdast-util-from-markdown,mdast-util-from-markdown,MIT,Titus Wormer
 mdast-util-gfm,mdast-util-gfm,MIT,Titus Wormer
@@ -288,7 +324,10 @@ mdast-util-phrasing,mdast-util-phrasing,MIT,Victor Felder
 mdast-util-to-hast,mdast-util-to-hast,MIT,Titus Wormer
 mdast-util-to-markdown,mdast-util-to-markdown,MIT,Titus Wormer
 mdast-util-to-string,mdast-util-to-string,MIT,Titus Wormer
+media-typer,media-typer,MIT,Douglas Christopher Wilson
+merge-descriptors,merge-descriptors,MIT,Jonathan Ong
 merge-stream,merge-stream,MIT,Stephen Sugden
+methods,methods,MIT,jshttp
 micromark,micromark,MIT,Titus Wormer
 micromark-core-commonmark,micromark-core-commonmark,MIT,Titus Wormer
 micromark-extension-gfm,micromark-extension-gfm,MIT,Titus Wormer
@@ -317,7 +356,9 @@ micromark-util-sanitize-uri,micromark-util-sanitize-uri,MIT,Titus Wormer
 micromark-util-subtokenize,micromark-util-subtokenize,MIT,Titus Wormer
 micromark-util-symbol,micromark-util-symbol,MIT,Titus Wormer
 micromark-util-types,micromark-util-types,MIT,Titus Wormer
+mime,mime,MIT,Robert Kieffer
 mime-db,mime-db,MIT,jshttp
+mime-types,mime-types,MIT,jshttp
 mini-svg-data-uri,mini-svg-data-uri,MIT,Taylor “Tigt” Hunt
 minimizer-webpack-plugin,minimizer-webpack-plugin,MIT,webpack Contrib Team
 module-details-from-path,module-details-from-path,MIT,Thomas Watson
@@ -325,6 +366,7 @@ ms,ms,MIT,vercel
 mysql2,mysql2,MIT,Andrey Sidorov
 named-placeholders,named-placeholders,MIT,Andrey Sidorov
 nanoid,nanoid,MIT,Andrey Sitnik
+negotiator,negotiator,MIT,jshttp
 next,vercel/next.js,MIT,
 next-auth,next-auth,ISC,Balázs Orbán
 next-remove-imports,next-remove-imports,MIT,kenny wang
@@ -333,7 +375,10 @@ node-gyp-build,node-gyp-build,MIT,Mathias Buus
 node-releases,node-releases,MIT,Sergey Rubanov
 nth-check,nth-check,BSD-2-Clause,Felix Boehm
 oauth4webapi,oauth4webapi,MIT,Filip Skokan
+object-assign,object-assign,MIT,Sindre Sorhus
+object-inspect,object-inspect,MIT,James Halliday
 ohash,ohash,MIT,unjs
+on-finished,on-finished,MIT,jshttp
 opentracing,opentracing,Apache-2.0,opentracing
 oxc-parser,oxc-parser,MIT,Boshen and oxc contributors
 p-limit,p-limit,MIT,Sindre Sorhus
@@ -341,8 +386,10 @@ p-locate,p-locate,MIT,Sindre Sorhus
 parse-entities,parse-entities,MIT,Titus Wormer
 parse-numeric-range,parse-numeric-range,ISC,Euan Kemp
 parse5,parse5,MIT,Ivan Nikulin
+parseurl,parseurl,MIT,pillarjs
 path-exists,path-exists,MIT,Sindre Sorhus
 path-key,path-key,MIT,Sindre Sorhus
+path-to-regexp,path-to-regexp,MIT,pillarjs
 pathe,pathe,MIT,unjs
 perfect-debounce,perfect-debounce,MIT,unjs
 pg,pg,MIT,Brian Carlson
@@ -368,7 +415,12 @@ preact-render-to-string,preact-render-to-string,MIT,The Preact Authors
 prisma,prisma,Apache-2.0,Tim Suchanek <suchanek@prisma.io>
 proper-lockfile,proper-lockfile,MIT,André Cruz
 property-information,property-information,MIT,Titus Wormer
+proxy-addr,proxy-addr,MIT,Douglas Christopher Wilson
 pure-rand,pure-rand,MIT,Nicolas DUBIEN
+qs,qs,BSD-3-Clause,ljharb
+quotes-api,quotes-api,MIT,DataDog
+range-parser,range-parser,MIT,TJ Holowaychuk
+raw-body,raw-body,MIT,Jonathan Ong
 rc9,rc9,MIT,unjs
 react,react,MIT,react
 react-dom,react-dom,MIT,react
@@ -395,14 +447,22 @@ require-from-string,require-from-string,MIT,Vsevolod Strukchinsky
 ret,ret,MIT,fent
 retry,retry,MIT,Tim Koschützki
 robust-predicates,robust-predicates,Unlicense,Vladimir Agafonkin
+safe-buffer,safe-buffer,MIT,Feross Aboukhadijeh
 safe-regex2,safe-regex2,MIT,James Halliday
 safer-buffer,safer-buffer,MIT,Nikita Skovoroda
 scheduler,scheduler,MIT,react
 schema-utils,schema-utils,MIT,webpack Contrib
 semver,semver,ISC,GitHub Inc.
+send,send,MIT,TJ Holowaychuk
+serve-static,serve-static,MIT,Douglas Christopher Wilson
+setprototypeof,setprototypeof,ISC,Wes Todd
 sharp,sharp,Apache-2.0,Lovell Fuller
 shebang-command,shebang-command,MIT,Kevin Mårtensson
 shebang-regex,shebang-regex,MIT,Sindre Sorhus
+side-channel,side-channel,MIT,Jordan Harband
+side-channel-list,side-channel-list,MIT,Jordan Harband
+side-channel-map,side-channel-map,MIT,Jordan Harband
+side-channel-weakmap,side-channel-weakmap,MIT,Jordan Harband
 signal-exit,signal-exit,ISC,Ben Coe
 source-map,source-map,BSD-3-Clause,Nick Fitzgerald
 source-map-js,source-map-js,BSD-3-Clause,Valentin 7rulnik Semirulnik
@@ -410,6 +470,7 @@ source-map-support,source-map-support,MIT,evanw
 space-separated-tokens,space-separated-tokens,MIT,Titus Wormer
 split2,split2,ISC,Matteo Collina
 sql-escaper,sql-escaper,MIT,https://github.com/mysqljs
+statuses,statuses,MIT,jshttp
 std-env,std-env,MIT,unjs
 stringify-entities,stringify-entities,MIT,Titus Wormer
 style-to-js,style-to-js,MIT,Mark
@@ -421,9 +482,11 @@ tailwindcss,tailwindcss,MIT,tailwindlabs
 tapable,tapable,MIT,Tobias Koppers @sokra
 techstories_ci_testvisibility_workshop,techstories_ci_testvisibility_workshop,MIT,DataDog
 terser,terser,BSD-2-Clause,Mihai Bazon
+toidentifier,toidentifier,MIT,Douglas Christopher Wilson
 trim-lines,trim-lines,MIT,Titus Wormer
 trough,trough,MIT,Titus Wormer
 tslib,tslib,0BSD,Microsoft Corp.
+type-is,type-is,MIT,jshttp
 typescript,typescript,Apache-2.0,Microsoft Corp.
 undici-types,undici-types,MIT,nodejs
 unified,unified,MIT,Titus Wormer
@@ -433,8 +496,11 @@ unist-util-position,unist-util-position,MIT,Titus Wormer
 unist-util-stringify-position,unist-util-stringify-position,MIT,Titus Wormer
 unist-util-visit,unist-util-visit,MIT,Titus Wormer
 unist-util-visit-parents,unist-util-visit-parents,MIT,Titus Wormer
+unpipe,unpipe,MIT,Douglas Christopher Wilson
 update-browserslist-db,update-browserslist-db,MIT,Andrey Sitnik
+utils-merge,utils-merge,MIT,Jared Hanson
 valibot,valibot,MIT,Fabian Hiller
+vary,vary,MIT,Douglas Christopher Wilson
 vfile,vfile,MIT,Titus Wormer
 vfile-location,vfile-location,MIT,Titus Wormer
 vfile-message,vfile-message,MIT,Titus Wormer

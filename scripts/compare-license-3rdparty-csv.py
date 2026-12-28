@@ -4,16 +4,30 @@
 from __future__ import annotations
 
 import csv
+import re
 import sys
 from pathlib import Path
 
-# DDLA may add a root-repository row on some runners; not a lockfile dependency.
+# DDLA may add repository self-rows on some runners; not third-party dependencies.
 IGNORE_COMPONENTS = frozenset(
     {
         "github.com/DataDog/techstories-demo-app",
         "techstories_ci_testvisibility_workshop",
+        "quotes-api",
     }
 )
+
+# Optional native npm bindings install host-specific OS/arch packages (e.g.
+# @next/swc-darwin-arm64 on macOS vs @next/swc-linux-x64-gnu on Ubuntu CI).
+PLATFORM_SUFFIX_RE = re.compile(
+    r"-(?:darwin|linux|win32|freebsd|openbsd|sunos|android)"
+    r"-(?:arm64|x64|ia32|arm|s390x|ppc64|riscv64)"
+    r"(?:-(?:gnu|musl|msvc|eabi|eabihf))?$"
+)
+
+
+def canonical_component(component: str) -> str:
+    return PLATFORM_SUFFIX_RE.sub("-<platform>", component)
 
 
 def component_license_set(path: Path) -> set[tuple[str, str]]:
@@ -25,7 +39,7 @@ def component_license_set(path: Path) -> set[tuple[str, str]]:
             if not component or component in IGNORE_COMPONENTS:
                 continue
             license_name = row.get("License", "").strip()
-            pairs.add((component, license_name))
+            pairs.add((canonical_component(component), license_name))
         return pairs
 
 
