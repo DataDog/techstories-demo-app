@@ -25,7 +25,12 @@ export DYLD_LIBRARY_PATH="/opt/homebrew/lib:${DYLD_LIBRARY_PATH:-}"
 
 workdir="$(mktemp -d)"
 output_dir="$(mktemp -d)"
-trap 'rm -rf "$workdir" "$output_dir"' EXIT
+scan_branch="__ddla_head"
+cleanup() {
+  git update-ref -d "refs/heads/${scan_branch}" 2>/dev/null || true
+  rm -rf "$workdir" "$output_dir"
+}
+trap cleanup EXIT
 
 repo_url="https://github.com/DataDog/techstories-demo-app"
 mirror_file="${workdir}/ddla-mirrors.json"
@@ -36,12 +41,19 @@ if [[ "${USE_WORKSPACE_MIRROR:-}" == "1" ]]; then
     echo "Run npm ci in the repository root before USE_WORKSPACE_MIRROR=1." >&2
     exit 1
   fi
-  python3 - "${mirror_file}" "${repo_url}" "${ROOT}" <<'PY'
+  git update-ref "refs/heads/${scan_branch}" HEAD
+  python3 - "${mirror_file}" "${repo_url}" "${ROOT}" "${scan_branch}" <<'PY'
 import json
 import sys
 
-mirror_file, repo_url, root = sys.argv[1:4]
-payload = [{"original_url": repo_url, "mirror_url": f"file://{root}"}]
+mirror_file, repo_url, root, scan_branch = sys.argv[1:5]
+payload = [
+    {
+        "original_url": repo_url,
+        "mirror_url": f"file://{root}",
+        "ref_mapping": {"branch:main": f"branch:{scan_branch}"},
+    }
+]
 with open(mirror_file, "w", encoding="utf-8") as handle:
     json.dump(payload, handle)
 PY

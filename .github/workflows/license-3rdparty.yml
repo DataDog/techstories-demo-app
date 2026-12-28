@@ -50,18 +50,26 @@ jobs:
           python -m pip install --upgrade pip
           pip install "datadog-license-attribution==0.11.0"
 
+          scan_branch="__ddla_head"
+          git update-ref "refs/heads/${scan_branch}" HEAD
+          trap 'git update-ref -d "refs/heads/${scan_branch}" 2>/dev/null || true' EXIT
+
           mirror_file="${RUNNER_TEMP}/ddla-workspace-mirror.json"
-          python3 <<'PY'
+          SCAN_BRANCH="${scan_branch}" python3 <<'PY'
           import json
           import os
 
           workspace = os.environ["GITHUB_WORKSPACE"]
           repo_url = os.environ["REPO_URL"]
           mirror_file = os.environ["MIRROR_FILE"]
+          scan_branch = os.environ["SCAN_BRANCH"]
           payload = [
               {
                   "original_url": repo_url,
                   "mirror_url": f"file://{workspace}",
+                  "ref_mapping": {
+                      "branch:main": f"branch:{scan_branch}",
+                  },
               }
           ]
           with open(mirror_file, "w", encoding="utf-8") as handle:
