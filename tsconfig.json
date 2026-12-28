@@ -24,7 +24,12 @@
       "~/*": [
         "./src/*"
       ]
-    }
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
   "include": [
     "next-env.d.ts",
@@ -35,7 +40,9 @@
     "./prisma/**/*.ts",
     "./prisma.config.ts",
     "global.d.ts",
-    "eslint.config.mjs"
+    "eslint.config.mjs",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

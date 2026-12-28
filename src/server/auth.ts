@@ -2,7 +2,6 @@ import NextAuth, { type DefaultSession } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcrypt";
 
-import { env } from "~/env.mjs";
 import { authConfig } from "~/server/auth.config";
 import { prisma } from "~/server/db";
 
@@ -22,7 +21,6 @@ declare module "@auth/core/jwt" {
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
-  secret: env.NEXTAUTH_SECRET,
   providers: [
     Credentials({
       name: "email and password",
@@ -69,8 +67,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
-        const { password: _, ...userWithoutPassword } = user;
-        return userWithoutPassword;
+        return {
+          id: user.id,
+          email: user.email,
+          name: user.name,
+        };
       },
     }),
   ],
