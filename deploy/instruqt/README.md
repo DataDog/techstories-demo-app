@@ -19,6 +19,8 @@ virtualmachines:
 
 TechStories uses the default hybrid model: `docker compose up -d` for db, quotes_api, dd-agent, and `service-proxy`; `npm run dev` or `npm run start` on the host.
 
+Postgres and other internal services bind to **`127.0.0.1`** in `docker-compose.yml` (not `0.0.0.0`) so learner VMs do not expose database or APM ports on the public IP. HTTPS learner traffic uses `service-proxy` on 443 only.
+
 In `setup-lab-host` or `.env`:
 
 ```bash

@@ -10,10 +10,10 @@ on:
 
 permissions:
   contents: read
-  actions: write # Required for cache operations
 
 env:
   DATABASE_URL: postgres://user:password@localhost:5432/db?schema=techstories
+  NEXTAUTH_SECRET: secret
   NEXTAUTH_URL: http://localhost:3000
   POSTGRES_PASSWORD: password
   POSTGRES_USER: user
@@ -28,13 +28,15 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
 
       - name: Build and cache quotes_api
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: ./services/quotes_api
           push: false
@@ -47,30 +49,32 @@ jobs:
 
       # Start all services
       - name: Start Services
-        run: docker compose up -d
-      - uses: actions/setup-node@v4
+        run: docker compose up -d --wait db quotes_api
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 22
-
-      - name: Restore node_modules cache
-        id: cache
-        uses: actions/cache/restore@v4
-        if: always()
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
+          node-version: 26
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
+      - name: Rebuild native modules
+        run: npm rebuild bcrypt
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
 
       - name: Prepare Database
         run: npm run db-prep
       - name: Configure Datadog Test Optimization
         # if datadog api key is not set, skip this step
         if: env.DD_API_KEY != ''
-        uses: datadog/test-visibility-github-action@v2
+        uses: DataDog/test-visibility-github-action@d7e3562370d3742851764531da3cb54a743ebd63 # v3.1.0
         with:
           languages: js
           api_key: ${{ env.DD_API_KEY }}
@@ -86,9 +90,3 @@ jobs:
       - name: Stop Services
         if: always()
         run: docker compose down
-      - name: Save npm cache
-        uses: actions/cache/save@v4
-        if: always()
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}

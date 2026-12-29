@@ -2,6 +2,7 @@ import { z } from "zod";
 import bcrypt from "bcrypt";
 import { TRPCError } from "@trpc/server";
 
+import { publicUserSelect } from "~/server/api/publicUserSelect";
 import {
   createTRPCRouter,
   publicProcedure,
@@ -23,12 +24,15 @@ export const userRouter = createTRPCRouter({
   }),
 
   getUsers: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.user.findMany();
+    return ctx.prisma.user.findMany({
+      select: publicUserSelect,
+    });
   }),
 
   getUsersPosts: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.user.findMany({
-      include: {
+      select: {
+        ...publicUserSelect,
         posts: true,
       },
     });
@@ -41,27 +45,10 @@ export const userRouter = createTRPCRouter({
         where: {
           id: input.id,
         },
-        include: {
+        select: {
+          ...publicUserSelect,
           posts: true,
           comments: true,
-        },
-      });
-    }),
-
-  createUser: publicProcedure
-    .input(
-      z.object({
-        name: z.string(),
-        email: z.string(),
-        password: z.string(),
-      })
-    )
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.user.create({
-        data: {
-          name: input.name,
-          email: input.email,
-          password: input.password,
         },
       });
     }),
@@ -75,7 +62,6 @@ export const userRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      // Check if user already exists
       const exists = await ctx.prisma.user.findUnique({
         where: { email: input.email },
       });
@@ -87,10 +73,8 @@ export const userRouter = createTRPCRouter({
         });
       }
 
-      // Hash password
       const hashedPassword = await bcrypt.hash(input.password, 10);
 
-      // Create user
       await ctx.prisma.user.create({
         data: {
           email: input.email,

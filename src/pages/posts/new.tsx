@@ -12,7 +12,7 @@ export const NewPost: NextPage = () => {
             Create a new post
           </h2>
           <p className="mt-2 max-w-4xl text-sm text-neutral-800">
-            Let people know what you're thinking.
+            Let people know what you&apos;re thinking.
           </p>
         </div>
         <NewPostForm />

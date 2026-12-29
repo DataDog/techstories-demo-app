@@ -2,8 +2,6 @@
  * @jest-environment node
  */
 
-import fetch from "cross-fetch";
-
 const QUOTES_API_URL = `${
   process.env.NEXT_PUBLIC_QUOTES_API_URL || "http://localhost:3001"
 }/quote`;
@@ -22,7 +20,7 @@ describe("Quotes API Integration", () => {
   const DEFAULT_TIMEOUT = 5000;
   let originalTimeout: number;
   let controllers: AbortController[] = [];
-  let timeouts = [];
+  let timeouts: NodeJS.Timeout[] = [];
 
   beforeAll(() => {
     originalTimeout = DEFAULT_TIMEOUT;
@@ -80,7 +78,7 @@ describe("Quotes API Integration", () => {
 
   it("should handle a request successfully", async () => {
     const results = await makeMultipleRequests(1);
-    expect(results[0].ok).toBe(true);
+    expect(results[0]?.ok).toBe(true);
   });
 
   it("should handle occasional 500 errors gracefully", async () => {

@@ -1,18 +1,18 @@
-FROM node:22
+FROM node:26
 
 # install wait-for-it
 RUN apt-get update && apt-get install -y wait-for-it
 
 WORKDIR /app
 
-# Copy prisma schema first
+# Copy prisma schema and config first for postinstall generation
 COPY prisma ./prisma/
+COPY prisma.config.ts ./
 
 # Copy package files
-COPY package.json .
-COPY package-lock.json .
+COPY package.json package-lock.json ./
 
-RUN npm install
+RUN npm ci
 
 # Copy remaining files
 COPY . .
